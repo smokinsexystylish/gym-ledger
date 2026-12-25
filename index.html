@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" id="meta-theme" content="#FAF9F5">
+<meta name="application-name" content="Журнал">
+<meta name="description" content="Швейцарский дневник фуллбади ULxInfinity: веса, повторы, RIR, разминка и история.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Журнал">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Журнал — фуллбади</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<style>
+:root{
+  --paper:#FAF9F5;
+  --paper-2:#F2EFE8;
+  --paper-done:#EFF6F1;
+  --rule:#E5E2D9;
+  --rule-strong:#CEC9BC;
+  --ink:#141413;
+  --ink-2:#66635C;
+  --ink-3:#959188;
+  --ok:#15803D;
+  --ok-line:#B8DEC3;
+  --ok-ink:#FAF9F5;
+  --bad:#B91C1C;
+  --bad-bg:#FDF2F2;
+  --font:'Helvetica Neue',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --nav-h:60px;
+}
+html[data-theme="dark"]{
+  --paper:#131312;
+  --paper-2:#1C1C1A;
+  --paper-done:#142119;
+  --rule:#292825;
+  --rule-strong:#3D3C37;
+  --ink:#F2EFE9;
+  --ink-2:#A3A097;
+  --ink-3:#737068;
+  --ok:#4ADE80;
+  --ok-line:#1F4D30;
+  --ok-ink:#09170E;
+  --bad:#F87171;
+  --bad-bg:#2A1414;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;min-height:44px}
+button:disabled{opacity:.32;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input,select{font-size:16px;background:transparent;color:var(--ink);border:0;border-radius:0;min-width:0;-webkit-appearance:none;appearance:none}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-2)}
+.quiet-txt{color:var(--ink-3)}
+.ok-txt{color:var(--ok)}
+.bad-txt{color:var(--bad)}
+
+/* Top Header */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  padding:calc(var(--safe-t) + 10px) calc(20px + var(--safe-r)) 10px calc(20px + var(--safe-l));
+}
+.topbar-inner{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:baseline;gap:10px;text-align:left;min-height:44px}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.brand-sub{font-size:12px;color:var(--ink-2)}
+.top-actions{display:flex;align-items:center;gap:4px}
+.desktop-nav{display:none;gap:4px;margin-right:8px}
+.desktop-nav button{padding:0 12px;font-size:13px;font-weight:500;color:var(--ink-2);border-bottom:2px solid transparent;min-height:40px}
+.desktop-nav button.active{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.text-btn{font-size:13px;font-weight:500;color:var(--ink-2);padding:0 10px;min-height:44px;display:inline-flex;align-items:center;gap:5px}
+.text-btn:hover{color:var(--ink)}
+.text-btn.strong{color:var(--ink);font-weight:600}
+.text-btn.danger{color:var(--bad)}
+
+/* Pill Buttons */
+.btn-ink{
+  background:var(--ink);color:var(--paper);
+  border-radius:999px;padding:0 20px;min-height:44px;
+  font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-ink:active{opacity:.85}
+.btn-line{
+  border:1px solid var(--rule-strong);color:var(--ink);
+  border-radius:999px;padding:0 16px;min-height:44px;
+  font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-line:active{background:var(--paper-2)}
+.btn-ok{
+  background:var(--ok);color:var(--ok-ink);
+  border-radius:999px;padding:0 20px;min-height:44px;
+  font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+
+/* Main container */
+main{
+  max-width:1060px;margin:0 auto;
+  padding:16px calc(20px + var(--safe-r)) calc(var(--nav-h) + var(--safe-b) + 92px) calc(20px + var(--safe-l));
+}
+.warning-bar{
+  background:var(--bad-bg);border:1px solid var(--bad);color:var(--bad);
+  padding:12px 14px;font-size:13px;margin-bottom:16px;
+}
+.warning-bar[hidden]{display:none}
+
+/* Day Selector Strip */
+.day-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--rule);margin-bottom:16px;
+}
+.day-tab{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 4px;font-size:14px;font-weight:500;color:var(--ink-2);
+  border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px;
+}
+.day-tab.active{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+
+/* Session Header */
+.session-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  padding-bottom:14px;border-bottom:1px solid var(--rule);
+}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.page-title{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:3px 0 0}
+.session-meta{font-size:13px;color:var(--ink-2);margin-top:4px}
+.session-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.date-in{
+  border-bottom:1px solid var(--rule-strong);
+  padding:6px 2px;font-size:14px;font-weight:500;color:var(--ink);
+  min-height:38px;width:132px;text-align:right;
+}
+.progress-hairline{height:2px;background:var(--rule);margin-bottom:20px;overflow:hidden}
+.progress-hairline>div{height:100%;background:var(--ok);transition:width .25s ease}
+
+/* Work Layout */
+.work-grid{display:block}
+.desktop-rail{display:none}
+
+/* Exercise Focus */
+.ex-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ex-title{font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:0}
+.ex-spec{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px;color:var(--ink-2)}
+.ex-spec strong{color:var(--ink);font-weight:600}
+.ex-cue{
+  margin:12px 0 0;padding:10px 0 10px 12px;
+  border-left:2px solid var(--rule-strong);
+  font-size:13px;color:var(--ink-2);line-height:1.5;
+}
+.ex-cue.caution{border-left-color:var(--ok);color:var(--ink)}
+
+/* Previous Strip */
+.prev-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:16px;padding:12px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.prev-val{font-size:16px;font-weight:600;margin-top:2px}
+.eq-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--rule);font-size:13px;
+}
+.eq-name{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq-name strong{color:var(--ink);font-weight:500}
+
+/* Set Table (Pure Swiss Ledger) */
+.sets-wrap{margin-top:14px}
+.set-head,.set-row{
+  display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 52px 46px;
+  gap:10px;align-items:center;
+}
+.set-head{
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);padding:0 0 8px;border-bottom:1px solid var(--rule);text-align:center;
+}
+.set-head span:first-child{text-align:left}
+.set-row{
+  padding:12px 4px;border-bottom:1px solid var(--rule);
+  transition:background .15s;
+}
+.set-row.done{background:var(--paper-done)}
+.set-idx{font-size:13px;font-weight:600;color:var(--ink-2)}
+.cell-wrap{display:flex;flex-direction:column;align-items:center;min-width:0}
+.num-in{
+  width:100%;text-align:center;font-size:20px;font-weight:600;
+  padding:6px 2px;border-bottom:1.5px solid var(--rule-strong);
+  min-height:42px;background:transparent;
+}
+.num-in:focus{outline:none;border-bottom-color:var(--ink)}
+.set-row.done .num-in{border-bottom-color:var(--ok-line)}
+.rir-sel{
+  width:100%;text-align:center;text-align-last:center;font-size:15px;font-weight:500;
+  color:var(--ink-2);padding:6px 0;border-bottom:1.5px solid var(--rule);min-height:42px;
+}
+.rir-sel:focus{outline:none;border-bottom-color:var(--ink)}
+.delta-tag{font-size:11px;font-weight:600;margin-top:4px;min-height:15px;line-height:1.2}
+.delta-tag.up{color:var(--ok)}
+.delta-tag.down{color:var(--ink-3)}
+.check-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid var(--rule-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;color:var(--ink-3);margin-left:auto;
+  transition:background .15s,border-color .15s,color .15s,transform .1s;
+}
+.check-btn:active{transform:scale(.94)}
+.check-btn.done{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+
+.set-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;flex-wrap:wrap}
+.set-tools-left{display:flex;gap:4px;flex-wrap:wrap}
+
+/* Inline Start Block */
+.start-block{padding:26px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.start-block p{margin:0;font-size:14px;color:var(--ink-2);max-width:440px}
+
+/* Exercise History & Sparkline */
+.ex-hist{margin-top:16px;border-top:1px solid var(--rule)}
+.ex-hist summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;min-height:44px;
+}
+.ex-hist summary::-webkit-details-marker{display:none}
+.hist-row{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:8px 0;border-top:1px solid var(--rule);font-size:13px;
+}
+
+/* Exercise Footer Nav */
+.ex-nav{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);
+}
+.ex-nav .prev-btn{justify-self:start}
+.ex-nav .next-btn{justify-self:end}
+.finish-bar{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Day Checklist (Full List mode / Drawer) */
+.day-list{border-top:1px solid var(--rule)}
+.day-item{
+  width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;
+  gap:10px;align-items:baseline;text-align:left;
+  padding:12px 6px;border-bottom:1px solid var(--rule);min-height:52px;
+}
+.day-item.active{background:var(--paper-2)}
+.day-item.complete .di-name{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--rule-strong)}
+.di-num{font-size:12px;font-weight:600;color:var(--ink-3)}
+.day-item.complete .di-num{color:var(--ok)}
+.di-name{font-size:14px;font-weight:500;line-height:1.35}
+.day-item.active .di-name{font-weight:700}
+.di-sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+.di-right{font-size:12px;font-weight:600;color:var(--ink-2);text-align:right;white-space:nowrap}
+.day-item.complete .di-right{color:var(--ok)}
+
+/* Warmup Tab */
+.section-rule{padding:18px 0 8px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.section-rule h2{margin:0;font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.wu-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;
+  align-items:start;text-align:left;padding:14px 0;border-bottom:1px solid var(--rule);
+}
+.wu-box{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--rule-strong);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:2px;
+}
+.wu-item.done .wu-box{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.wu-item.done .wu-title{text-decoration:line-through;color:var(--ink-2)}
+.wu-title{font-size:15px;font-weight:600}
+.wu-desc{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.calc-bar{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.calc-in{width:90px;font-size:20px;font-weight:700;text-align:center;border-bottom:1.5px solid var(--ink);padding:4px}
+.feeder-row{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+
+/* History & Progress Tab */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;border-top:1px solid var(--rule);margin-bottom:22px}
+.prog-cell{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prog-name{font-size:13px;font-weight:600}
+.prog-nums{font-size:12px;color:var(--ink-2);margin-top:3px}
+.hist-entry{
+  width:100%;display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;
+  align-items:center;text-align:left;padding:14px 0;border-bottom:1px solid var(--rule);
+}
+.hist-date{font-size:14px;font-weight:600}
+.hist-title{font-size:15px;font-weight:600}
+.hist-sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+.hist-arrow{font-size:13px;color:var(--ink-2)}
+
+/* Plan Tab */
+.plan-note{padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-2);line-height:1.55}
+.plan-note strong{color:var(--ink)}
+.plan-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.plan-row h3{margin:0;font-size:15px;font-weight:600}
+.plan-meta{font-size:12px;color:var(--ink-2);margin-top:3px}
+.plan-tip{font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.45}
+
+/* Docked Rest Timer Bar */
+.timer-dock{
+  position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + var(--safe-b));z-index:35;
+  background:var(--paper);border-top:1px solid var(--rule-strong);
+  padding:8px calc(16px + var(--safe-r)) 8px calc(16px + var(--safe-l));
+}
+.timer-dock-inner{max-width:1060px;margin:0 auto}
+.timer-line{height:2px;background:var(--rule);margin-bottom:8px;overflow:hidden}
+.timer-line>div{height:100%;background:var(--ok);transition:width .3s linear}
+.timer-main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer-left{display:flex;align-items:baseline;gap:10px}
+.timer-clock{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.timer-clock.running{color:var(--ok)}
+.timer-presets{display:flex;gap:4px;flex-wrap:wrap}
+.chip{
+  font-size:12px;font-weight:600;padding:0 9px;min-height:32px;
+  border-radius:999px;border:1px solid var(--rule-strong);color:var(--ink-2);
+}
+.chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.timer-btns{display:flex;align-items:center;gap:4px}
+.timer-toggle{
+  background:var(--ink);color:var(--paper);border-radius:999px;
+  padding:0 14px;min-height:34px;font-size:12px;font-weight:600;
+}
+
+/* Bottom iOS Tab Bar */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--paper);border-top:1px solid var(--rule);
+  padding:4px calc(8px + var(--safe-r)) calc(4px + var(--safe-b)) calc(8px + var(--safe-l));
+  display:grid;grid-template-columns:repeat(4,1fr);
+  min-height:calc(var(--nav-h) + var(--safe-b));
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11px;font-weight:500;color:var(--ink-3);min-height:50px;
+}
+.bnav-btn.active{color:var(--ink);font-weight:700}
+.bnav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Dialog / Bottom Sheet */
+dialog{
+  width:min(560px,calc(100vw - 20px));max-height:86dvh;overflow:auto;
+  background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule-strong);border-radius:16px;
+  padding:20px 20px calc(20px + var(--safe-b));
+  box-shadow:0 24px 60px rgba(0,0,0,.25);overscroll-behavior:contain;
+}
+dialog::backdrop{background:rgba(20,20,19,.45);backdrop-filter:blur(3px)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.dlg-head h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dlg-close{font-size:22px;color:var(--ink-2);width:44px;height:44px;display:grid;place-items:center}
+.opt-list{border-top:1px solid var(--rule);margin:12px 0}
+.opt-row{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  text-align:left;padding:12px 4px;border-bottom:1px solid var(--rule);
+}
+.opt-row.selected .opt-title{color:var(--ok);font-weight:700}
+.opt-title{font-size:14px;font-weight:500}
+.opt-sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+.field-row{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.field-row label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field-in{border:1px solid var(--rule-strong);border-radius:8px;padding:10px 12px;min-height:44px;background:var(--paper-2)}
+.dlg-actions{display:grid;gap:10px;margin:16px 0}
+.dlg-footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.edit-ex{border-bottom:1px solid var(--rule);padding:4px 0}
+.edit-ex>summary{padding:10px 0;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.legacy-pill{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--rule-strong);padding:1px 6px;border-radius:999px;margin-left:6px}
+.ios-steps{padding-left:20px;margin:12px 0;font-size:14px;line-height:1.55}
+.ios-steps li{margin-bottom:8px}
+.status-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.status-chip.ok{background:var(--paper-done);color:var(--ok)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 74px);
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:100;
+  background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;
+  max-width:calc(100vw - 32px);text-align:center;transition:opacity .18s,transform .18s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:860px){
+  .desktop-nav{display:flex}
+  .bottom-nav{display:none}
+  .timer-dock{bottom:0}
+  main{padding-bottom:110px}
+  .work-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start}
+  .desktop-rail{display:block;position:sticky;top:76px;max-height:calc(100dvh - 150px);overflow:auto;padding-right:6px}
+  .mobile-list-btn{display:none}
+  #toast{bottom:84px}
+}
+@media(max-width:420px){
+  main{padding-left:calc(14px + var(--safe-l));padding-right:calc(14px + var(--safe-r))}
+  .topbar{padding-left:calc(14px + var(--safe-l));padding-right:calc(14px + var(--safe-r))}
+  .set-head,.set-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px 42px;gap:6px}
+  .num-in{font-size:18px}
+  .timer-presets{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="modal"></dialog>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="seed-snapshot" type="application/json">{"schema":3,"savedAt":1798182434498,"theme":"light","drafts":{},"preferences":{"incline_press":{"variant":"hammer","eq":"Хаммер","mode":"total"},"lat_pulldown":{"variant":"wide","eq":"Вертикальный блок","mode":"total"},"row_upper":{"variant":"hammer_wide","eq":"Слева","mode":"total"},"row_lats":{"variant":"hammer_narrow","eq":"Слева","mode":"total"},"shoulder_press":{"variant":"hammer","eq":"Хаммер","mode":"total"},"lateral_raise":{"variant":"cable_hip","eq":"Кроссовер в углу","mode":"total"},"rear_delt":{"variant":"rev_pec","eq":"Обратная бабочка","mode":"total"},"tricep_pushdown":{"variant":"cable_uni","eq":"Кроссовер","mode":"total"},"pendulum_squat":{"variant":"pendulum","eq":"Пендулум","mode":"total"},"leg_extension":{"variant":"ext_uni","eq":"Разгибание ног","mode":"total"}},"machines":[],"settings":{"autoRest":true,"seconds":120,"wakeLock":true},"timer":{"end":0,"left":0,"total":120},"warmup":{},"history":[{"id":"s-mwljrdgb-ziq9ze20","day":0,"date":"2026-11-18","createdAt":1794971624411,"finishedAt":1794975321513,"items":[{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер в углу","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"8","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"8","rir":"","done":true}]},{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"160","r":"9","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"9","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"9","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"90","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"9","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Штанга","mode":"plates","rows":[{"n":1,"side":"","w":"55","r":"10","rir":"","done":true}]},{"exId":"legacy_shrugs","legacy":true,"name":"Шраги с гантелями","variant":"legacy","eq":"Гантели","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"8","rir":"","done":true},{"n":2,"side":"","w":"94","r":"8","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"40","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"61","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"64","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Ягодичный мост","mode":"total","rows":[{"n":1,"side":"","w":"145","r":"12","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"65","r":"10","rir":"","done":true}]}]},{"id":"s-mwoes8vk-4d8ffik6","day":1,"date":"2026-11-20","createdAt":1795144665584,"finishedAt":1795147753836,"items":[{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"9","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"10","rir":"","done":true}]},{"exId":"shoulder_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"8","rir":"","done":true}]},{"exId":"row_lats","variant":"hammer_narrow","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"10","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Другой кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"8","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"7","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"74","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"74","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"9","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"40","r":"7","rir":"","done":true},{"n":1,"side":"П","w":"40","r":"5","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"60","r":"8","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_rdl","legacy":true,"name":"Румынская тяга","variant":"legacy","eq":"Штанга","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"10","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"64","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"61","r":"10","rir":"","done":true}]}]},{"id":"s-mwvka2oc-fhjlt5sn","day":2,"date":"2026-11-25","createdAt":1795577158668,"finishedAt":1795925034610,"items":[{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"170","r":"7","rir":"","done":true},{"n":2,"side":"","w":"170","r":"8","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"9","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"8","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"110","r":"8","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"74","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"74","r":"8","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"8","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"7","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"60","r":"10","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"40","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"8","rir":"","done":true},{"n":2,"side":"","w":"100","r":"8","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"65","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"10","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Ягодичный мост","mode":"total","rows":[{"n":1,"side":"","w":"170","r":"11","rir":"","done":true}]}]},{"id":"s-mx1bef93-mbiujt20","day":0,"date":"2026-11-29","createdAt":1795925042103,"finishedAt":1795928728073,"items":[{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер в углу","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"8","rir":"","done":true}]},{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"160","r":"8","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"8","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"8","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"110","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"9","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Штанга","mode":"plates","rows":[{"n":1,"side":"","w":"65","r":"8","rir":"","done":true}]},{"exId":"legacy_shrugs","legacy":true,"name":"Шраги с гантелями","variant":"legacy","eq":"Гантели","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"11","rir":"","done":true},{"n":2,"side":"","w":"95","r":"10","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"40","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"11","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"54","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"61","r":"12","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Румынка","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"8","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"65","r":"10","rir":"","done":true}]}]},{"id":"s-mx44csyv-p2fzfjp0","day":1,"date":"2026-11-30","createdAt":1796094607783,"finishedAt":1796108718723,"items":[{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"11","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"11","rir":"","done":true}]},{"exId":"shoulder_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"8","rir":"","done":true}]},{"exId":"row_lats","variant":"hammer_narrow","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"135","r":"8","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Другой кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"6","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"74","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"74","r":"8","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"65","r":"6","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_rdl","legacy":true,"name":"Румынская тяга","variant":"legacy","eq":"Штанга","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"64","r":"12","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"61","r":"12","rir":"","done":true}]}]},{"id":"s-mx6xtgly-ashxq52z","day":2,"date":"2026-12-03","createdAt":1796265026134,"finishedAt":1796271329639,"items":[{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"160","r":"8","rir":"","done":true},{"n":2,"side":"","w":"170","r":"6","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"9","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"9","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"120","r":"10","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"78","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"78","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"7","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"60","r":"8","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"40","r":"10","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"12","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"12","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Ягодичный мост","mode":"total","rows":[{"n":1,"side":"","w":"165","r":"12","rir":"","done":true}]}]},{"id":"s-mxbblqa3-om2mg8x4","day":0,"date":"2026-12-06","createdAt":1796530044747,"finishedAt":1796534187688,"items":[{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер в углу","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"10","rir":"","done":true}]},{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"160","r":"6","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"10","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"10","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"120","r":"11","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"9","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Штанга","mode":"plates","rows":[{"n":1,"side":"","w":"60","r":"8","rir":"","done":true}]},{"exId":"legacy_shrugs","legacy":true,"name":"Шраги с гантелями","variant":"legacy","eq":"Гантели","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true},{"n":2,"side":"","w":"100","r":"10","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"45","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"13","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"8","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"68","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Румынка","mode":"total","rows":[{"n":1,"side":"","w":"190","r":"10","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"13","rir":"","done":true}]}]},{"id":"s-mxfjuf90-vq2twnih","day":1,"date":"2026-12-09","createdAt":1796785751988,"finishedAt":1796788920862,"items":[{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"8","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"10","rir":"","done":true}]},{"exId":"shoulder_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"row_lats","variant":"hammer_narrow","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"120","r":"10","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Другой кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"1","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"1","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"70","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"78","r":"7","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"40","r":"5","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"7","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"60","r":"10","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_rdl","legacy":true,"name":"Румынская тяга","variant":"legacy","eq":"Штанга","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"10","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"85","r":"8","rir":"","done":true}]}]},{"id":"s-mxif3aal-4o4pb1l2","day":2,"date":"2026-12-11","createdAt":1796959165917,"finishedAt":1796963385833,"items":[{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"160","r":"8","rir":"","done":true},{"n":2,"side":"","w":"170","r":"4","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"7","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"9","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"140","r":"9","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"78","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"78","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"11","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"60","r":"8","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"45","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"12","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"11","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"8","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"85","r":"10","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"65","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Ягодичный мост","mode":"total","rows":[{"n":1,"side":"","w":"190","r":"10","rir":"","done":true}]}]},{"id":"s-mxlbo5px-pdfttcfy","day":0,"date":"2026-12-13","createdAt":1797134819829,"finishedAt":1797138679457,"items":[{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер в углу","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"10","rir":"","done":true}]},{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"170","r":"6","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"10","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"140","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"11","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"7","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Штанга","mode":"plates","rows":[{"n":1,"side":"","w":"60","r":"10","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"45","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"13","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"9","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"85","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Румынка","mode":"total","rows":[{"n":1,"side":"","w":"190","r":"10","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"1","rir":"","done":true}]}]},{"id":"s-mxpk9bej-luhzcx1m","day":1,"date":"2026-12-16","createdAt":1797391108603,"finishedAt":1797487289653,"items":[{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"9","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"12","rir":"","done":true}]},{"exId":"shoulder_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"8","rir":"","done":true}]},{"exId":"row_lats","variant":"hammer_narrow","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"140","r":"10","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Другой кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"8","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"78","r":"11","rir":"","done":true},{"n":1,"side":"П","w":"78","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (Скотт / стоя)","variant":"legacy","eq":"Скотт","mode":"total","rows":[{"n":1,"side":"","w":"60","r":"10","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"12","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_rdl","legacy":true,"name":"Румынская тяга","variant":"legacy","eq":"Штанга","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"10","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"85","r":"10","rir":"","done":true}]}]},{"id":"s-mxsfldae-89r411wt","day":2,"date":"2026-12-18","createdAt":1797564671366,"finishedAt":1797568507928,"items":[{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"170","r":"5","rir":"","done":true},{"n":2,"side":"","w":"170","r":"7","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"8","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"5","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"7","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"180","r":"7","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"78","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"78","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"9","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"35","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"35","r":"10","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"45","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"12","rir":"","done":true},{"n":2,"side":"","w":"100","r":"12","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"11","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"95","r":"7","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Ягодичный мост","mode":"total","rows":[{"n":1,"side":"","w":"200","r":"10","rir":"","done":true}]}]},{"id":"s-mxvbxbq8-j1yj7xau","day":0,"date":"2026-12-20","createdAt":1797739909280,"finishedAt":1797995275392,"items":[{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер в углу","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"8","rir":"","done":true}]},{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"170","r":"8","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"8","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"10","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Который левее","mode":"total","rows":[{"n":1,"side":"","w":"110","r":"10","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"40","r":"9","rir":"","done":true},{"n":1,"side":"П","w":"40","r":"8","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (стоя гантели)","variant":"legacy","eq":"Стоя гантели","mode":"plates","rows":[{"n":1,"side":"","w":"50","r":"10","rir":"","done":true}]},{"exId":"legacy_shrugs","legacy":true,"name":"Шраги с гантелями","variant":"legacy","eq":"Гантели","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"14","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"45","r":"8","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"14","rir":"","done":true},{"n":2,"side":"","w":"100","r":"14","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"85","r":"10","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Румынка","mode":"total","rows":[{"n":1,"side":"","w":"185","r":"10","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"10","rir":"","done":true}]}]},{"id":"s-mxzjytgw-j4qpv17j","day":1,"date":"2026-12-23","createdAt":1797995280560,"finishedAt":1798000829669,"items":[{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"8","rir":"","done":true}]},{"exId":"legacy_pec_deck","legacy":true,"name":"Бабочка (2 руками)","variant":"legacy","eq":"Бабочка","mode":"total","rows":[{"n":1,"side":"","w":"94","r":"11","rir":"","done":true}]},{"exId":"shoulder_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"8","rir":"","done":true}]},{"exId":"row_lats","variant":"hammer_narrow","eq":"Слева","mode":"total","rows":[{"n":1,"side":"","w":"120","r":"9","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Другой кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"20","r":"9","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"84","r":"9","rir":"","done":true},{"n":1,"side":"П","w":"84","r":"5","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"40","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"40","r":"8","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (стоя гантели)","variant":"legacy","eq":"Гантели стоя","mode":"total","rows":[{"n":1,"side":"","w":"50","r":"8","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"10","rir":"","done":true},{"n":2,"side":"Л","w":"100","r":"11","rir":"","done":true},{"n":2,"side":"П","w":"100","r":"12","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"14","rir":"","done":true}]},{"exId":"legacy_adductor","legacy":true,"name":"Аддуктор","variant":"legacy","eq":"Аддуктор","mode":"total","rows":[{"n":1,"side":"","w":"80","r":"10","rir":"","done":true}]},{"exId":"legacy_abductor","legacy":true,"name":"Абдуктор","variant":"legacy","eq":"Абдуктор","mode":"total","rows":[{"n":1,"side":"","w":"90","r":"12","rir":"","done":true}]}]},{"id":"s-my2fcs6j-r2z0z6jq","day":2,"date":"2026-12-25","createdAt":1798168932523,"finishedAt":1798174094069,"items":[{"exId":"incline_press","variant":"hammer","eq":"Хаммер","mode":"total","rows":[{"n":1,"side":"","w":"170","r":"8","rir":"","done":true},{"n":2,"side":"","w":"170","r":"6","rir":"","done":true}]},{"exId":"lat_pulldown","variant":"wide","eq":"Вертикальный блок","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"8","rir":"","done":true}]},{"exId":"lateral_raise","variant":"cable_hip","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"20","r":"10","rir":"1","done":true},{"n":1,"side":"П","w":"20","r":"9","rir":"","done":true}]},{"exId":"row_upper","variant":"hammer_wide","eq":"Слева","mode":"total","rows":[{"n":1,"side":"","w":"130","r":"8","rir":"","done":true}]},{"exId":"rear_delt","variant":"rev_pec","eq":"Обратная бабочка","mode":"total","rows":[{"n":1,"side":"Л","w":"84","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"84","r":"8","rir":"","done":true}]},{"exId":"legacy_tricep_oh","legacy":true,"name":"Трицепс из-за головы (канат)","variant":"legacy","eq":"Кроссовер · канат из-за спины","mode":"total","rows":[{"n":1,"side":"","w":"70","r":"10","rir":"","done":true}]},{"exId":"tricep_pushdown","variant":"cable_uni","eq":"Кроссовер","mode":"total","rows":[{"n":1,"side":"Л","w":"40","r":"10","rir":"","done":true},{"n":1,"side":"П","w":"40","r":"9","rir":"","done":true}]},{"exId":"legacy_bicep","legacy":true,"name":"Бицепс (стоя гантели)","variant":"legacy","eq":"Стоя гантели","mode":"total","rows":[{"n":1,"side":"","w":"55","r":"7","rir":"","done":true}]},{"exId":"pendulum_squat","variant":"pendulum","eq":"Пендулум","mode":"total","rows":[{"n":1,"side":"","w":"45","r":"7","rir":"","done":true}]},{"exId":"legacy_curl_2","legacy":true,"name":"Сгибания ног сидя (2 ноги)","variant":"legacy","eq":"Сгибание ног сидя","mode":"total","rows":[{"n":1,"side":"","w":"100","r":"14","rir":"","done":true},{"n":2,"side":"","w":"100","r":"14","rir":"","done":true}]},{"exId":"leg_extension","variant":"ext_uni","eq":"Разгибание ног","mode":"total","rows":[{"n":1,"side":"Л","w":"100","r":"12","rir":"","done":true},{"n":1,"side":"П","w":"100","r":"11","rir":"","done":true}]},{"exId":"legacy_calves","legacy":true,"name":"Икры сидя","variant":"legacy","eq":"Икры сидя","mode":"total","rows":[{"n":1,"side":"","w":"75","r":"11","rir":"","done":true}]},{"exId":"legacy_bridge","legacy":true,"name":"Ягодичный мост","variant":"legacy","eq":"Ягодичный мост","mode":"total","rows":[{"n":1,"side":"","w":"190","r":"6","rir":"","done":true}]}]}]}</script>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ==================== EXERCISE CATALOG & 3-DAY ULxINFINITY PROGRAM ==================== */
+  const CATALOG = {
+    incline_press: {
+      id: "incline_press", group: "Грудь", uni: false, sideRest: 0,
+      variants: [
+        { id: "hammer", name: "Жим в хаммере в наклоне", eq: "Хаммер", mode: "total", cue: "2–3 с вниз без отскока внизу, 0–1 RIR. Если надоест таскать блины — переключи на Смит 30°." },
+        { id: "smith30", name: "Жим в Смите под углом 30°", eq: "Смит 30°", mode: "plates", cue: "Гриф к верхней части груди, лопатки сведены, пауза 0.5 с внизу." },
+        { id: "db30", name: "Жим гантелей в наклоне 30°", eq: "Гантели 30°", mode: "total", cue: "Записывай суммарный вес или одной гантели — главное стабильно." }
+      ]
+    },
+    lat_pulldown: {
+      id: "lat_pulldown", group: "Широчайшие", uni: false, sideRest: 0,
+      variants: [
+        { id: "wide", name: "Вертикальная тяга широким хватом", eq: "Вертикальный блок", mode: "total", cue: "Иди до 110 × 8. Как перевалишь — переключай на однорукую тягу верхнего блока." },
+        { id: "uni_lat", name: "Однорукая тяга верхнего блока", eq: "Вертикальный блок (1 рука)", mode: "total", uni: true, sideRest: 60, cue: "Садись под валики чуть боком (или с 1 колена у кроссовера). Локоть вдоль корпуса к тазу." }
+      ]
+    },
+    lat_pulldown_uni: {
+      id: "lat_pulldown_uni", group: "Широчайшие (низ)", uni: true, sideRest: 60,
+      variants: [
+        { id: "block_uni", name: "Однорукая тяга верхнего блока", eq: "Вертикальный блок (1 рука)", mode: "total", cue: "Скамейка не нужна: фиксируй бёдра под валиками чуть боком, тяни локоть к карману шорт." },
+        { id: "cable_kneel", name: "Тяга верхнего блока с колена (1 рука)", eq: "Кроссовер (с колена)", mode: "total", cue: "Свободная рука упирается в бедро или стойку — кроссовер идёт мягче." }
+      ]
+    },
+    pec_deck_uni: {
+      id: "pec_deck_uni", group: "Грудь", uni: true, sideRest: 60,
+      variants: [
+        { id: "pec_uni", name: "Бабочка одной рукой", eq: "Бабочка (1 рука)", mode: "total", cue: "Свободной рукой жёстко упрись в раму/сиденье. 2–3 с возврат + пауза 1 с в растяжении. Старт ~45–50 кг." },
+        { id: "cable_fly_uni", name: "Сведение в кроссовере одной рукой", eq: "Кроссовер (1 рука)", mode: "total", cue: "Упор свободной рукой в стойку, приводи плечевую кость к центру груди." }
+      ]
+    },
+    row_upper: {
+      id: "row_upper", group: "Верх спины · Трапеции", uni: false, sideRest: 0,
+      variants: [
+        { id: "hammer_wide", name: "Горизонтальная тяга (локти 45–60°)", eq: "Слева", mode: "total", cue: "Полное сведение лопаток и пауза в пике — закрывает верх спины и трапеции вместо шрагов." },
+        { id: "cable_upper", name: "Тяга блока к груди широкой ручкой", eq: "Горизонтальный блок", mode: "total", cue: "Локти 45–60° от корпуса, без раскачки поясницей." }
+      ]
+    },
+    row_lats: {
+      id: "row_lats", group: "Широчайшие", uni: false, sideRest: 0,
+      variants: [
+        { id: "hammer_narrow", name: "Горизонтальная тяга (узкий хват)", eq: "Слева", mode: "total", cue: "Нейтральный/узкий хват, локти строго вдоль корпуса к низу живота." },
+        { id: "cable_narrow", name: "Тяга нижнего блока узкой ручкой", eq: "Нижний блок", mode: "total", cue: "Корпус неподвижен, плечи опущены, тянем локтями назад к поясу." }
+      ]
+    },
+    shoulder_press: {
+      id: "shoulder_press", group: "Передняя дельта", uni: false, sideRest: 0,
+      variants: [
+        { id: "hammer", name: "Жим в хаммере на переднюю дельту", eq: "Хаммер", mode: "total", cue: "Спина плотно прижата к спинке, контролируемый спуск 2 с." },
+        { id: "smith_ohp", name: "Жим в Смите сидя (80°)", eq: "Смит сидя", mode: "plates", cue: "Локти слегка впереди корпуса (в плоскости лопатки)." },
+        { id: "db_ohp", name: "Жим гантелей сидя (80°)", eq: "Гантели сидя", mode: "total", cue: "Опора спиной обязательна, без прогиба поясницы." }
+      ]
+    },
+    lateral_raise: {
+      id: "lateral_raise", group: "Средняя дельта", uni: true, sideRest: 75,
+      variants: [
+        { id: "cable_hip", name: "Махи в кроссовере в сторону", eq: "Кроссовер в углу", mode: "total", cue: "Подними ролик на высоту запястья (середина бедра), не у пола — пик нагрузки попадёт в растяжение дельты." },
+        { id: "machine_lat", name: "Махи в тренажёре на среднюю дельту", eq: "Тренажёр дельт", mode: "total", uni: false, sideRest: 0, cue: "Веди локтями в стороны, не задирая плечи к ушам." }
+      ]
+    },
+    rear_delt: {
+      id: "rear_delt", group: "Задняя дельта", uni: true, sideRest: 45,
+      variants: [
+        { id: "rev_pec", name: "Обратная бабочка одной рукой", eq: "Обратная бабочка", mode: "total", cue: "Доводи каждую сторону до честных 0–1 RIR, чередуй от тренировки к тренировке с какой руки начинаешь." },
+        { id: "cable_rear", name: "Отведение в кроссовере (задняя дельта)", eq: "Кроссовер (1 рука)", mode: "total", cue: "Ролик на уровне плеча, отведение по диагонали назад-вниз." }
+      ]
+    },
+    tricep_dip: {
+      id: "tricep_dip", group: "Трицепс", uni: false, sideRest: 0,
+      variants: [
+        { id: "seated_dip", name: "Отжимания на трицепс сидя", eq: "Тренажёр отжиманий сидя", mode: "total", cue: "Спина прижата, корпус ровно, локти вдоль тела. 0 нагрузки на поясницу и локти." },
+        { id: "cable_oh_uni", name: "Разгибание 1 рукой со среднего блока", eq: "Кроссовер (средний блок)", mode: "total", uni: true, sideRest: 60, cue: "Локоть под ~120° (не 180°), свободная рука на стойке — без прогиба поясницы." },
+        { id: "jm_smith", name: "JM-жим в Смите", eq: "Смит", mode: "plates", cue: "Контролируемое сгибание локтей к верхней части груди, без удара в сустав." }
+      ]
+    },
+    tricep_pushdown: {
+      id: "tricep_pushdown", group: "Трицепс", uni: true, sideRest: 75,
+      variants: [
+        { id: "cable_uni", name: "Разгибание на трицепс перед собой (1 рука)", eq: "Кроссовер", mode: "total", cue: "Трос перед собой или поперёк корпуса, плечо зафиксировано, локоть не гуляет." }
+      ]
+    },
+    bicep_seated: {
+      id: "bicep_seated", group: "Бицепс", uni: false, sideRest: 0, caution: true,
+      variants: [
+        { id: "db_seated80", name: "Сгибания с гантелями сидя (75–80°)", eq: "Гантели сидя 80°", mode: "total", cue: "Первые 3–4 нед.: 8–10 повт. (1–2 RIR) пока болят нижние крепления! 2 с вниз, мягкая остановка без провисания в замок." },
+        { id: "cable_front", name: "Сгибания в кроссовере лицом к блоку", eq: "Кроссовер нижний блок", mode: "total", cue: "Локти прижаты к бокам — пик нагрузки на 90°, а не в опасном полном разгибании." }
+      ]
+    },
+    bicep_hammer: {
+      id: "bicep_hammer", group: "Бицепс · Брахиалис", uni: false, sideRest: 0, caution: true,
+      variants: [
+        { id: "hammer_db", name: "Молотковые сгибания сидя (75–80°)", eq: "Гантели сидя 80°", mode: "total", cue: "Нейтральный хват разгружает дистальное сухожилие бицепса и качает брахиалис. Пока ноют крепления — 8–10 плавно." },
+        { id: "hammer_rope", name: "Молотки с канатом в кроссовере", eq: "Кроссовер · канат", mode: "total", cue: "Локти у корпуса, без раскачки спиной." }
+      ]
+    },
+    bicep_cable: {
+      id: "bicep_cable", group: "Бицепс", uni: false, sideRest: 0, caution: true,
+      variants: [
+        { id: "cable_front", name: "Сгибания в кроссовере лицом к блоку", eq: "Кроссовер нижний блок", mode: "total", cue: "Локти у корпуса — пик нагрузки в середине (90°). Пока болят крепления: 8–10 повт. на 1–2 RIR." },
+        { id: "db_seated80", name: "Сгибания с гантелями сидя (75–80°)", eq: "Гантели сидя 80°", mode: "total", cue: "Спина на опоре, 2 с вниз, без бросания в замок." }
+      ]
+    },
+    pendulum_squat: {
+      id: "pendulum_squat", group: "Квадрицепс · Приводящие", uni: false, sideRest: 0,
+      variants: [
+        { id: "pendulum", name: "Присед в пендулуме", eq: "Пендулум", mode: "total", cue: "Максимальная глубина без подкрута таза, носки чуть врозь — грузит и приводящие вместо аддуктора." },
+        { id: "hack", name: "Присед в гакке", eq: "Гакк", mode: "total", cue: "Поясница прижата к спинке всю амплитуду." },
+        { id: "smith_squat", name: "Присед в Смите (стопы чуть впереди)", eq: "Смит", mode: "plates", cue: "Контроль 2–3 с вниз, корпус вертикальный." }
+      ]
+    },
+    glute_leg_press: {
+      id: "glute_leg_press", group: "Ягодицы · Приводящие", uni: true, sideRest: 60,
+      variants: [
+        { id: "legpress_uni_high", name: "Жим одной ногой в платформе (высоко)", eq: "Платформа 45° (1 нога)", mode: "total", cue: "Стопа ВЫСОКО на платформе, носок ~15° наружу. Опускай глубоко, но таз НЕ отрывай от спинки! Давить через пятку." },
+        { id: "bulgarian_supp", name: "Болгарский сплит-присед с опорой", eq: "1 гантель + стойка", mode: "total", cue: "1 гантель (с лямкой) в противоположной руке, свободная рука держит стойку. Корпус наклонён ~15–20°." },
+        { id: "bstance_bridge", name: "Ягодичный мост B-stance", eq: "Тренажёр моста (B-stance)", mode: "total", cue: "1 рабочая нога (вес 60–80 кг, 3–4 блина), 2–3 с контролируемое опускание, пауза 1 с наверху." }
+      ]
+    },
+    bulgarian_glute: {
+      id: "bulgarian_glute", group: "Ягодицы · Квадрицепс", uni: true, sideRest: 75,
+      variants: [
+        { id: "bulgarian_supp", name: "Болгарский сплит-присед с опорой", eq: "1 гантель + стойка", mode: "total", cue: "1 гантель (с лямкой) в руке со стороны задней ноги, свободной рукой держись за стойку. Корпус ~15–20° вперёд, 2–3 с вниз." },
+        { id: "legpress_uni_high", name: "Жим одной ногой в платформе (высоко)", eq: "Платформа 45° (1 нога)", mode: "total", cue: "Стопа высоко на платформе, таз прижат к спинке, жим через пятку." }
+      ]
+    },
+    hip_ext_45: {
+      id: "hip_ext_45", group: "Ягодицы · Бицепс бедра", uni: true, sideRest: 60,
+      variants: [
+        { id: "hyper45_uni", name: "Экстензия бедра 45° одной ногой", eq: "Гиперэкстензия 45° (1 нога)", mode: "total", cue: "Подушка ниже таза, верх спины чуть скруглён, поясница НЕ двигается! Вторая нога свободно поверх валика. Подъём только до прямой линии." },
+        { id: "hyper45_bi", name: "Экстензия бедра 45° (2 ноги)", eq: "Гиперэкстензия 45°", mode: "total", uni: false, sideRest: 0, cue: "Та же техника с гантелью у груди: работает только тазобедренный сустав, поясница неподвижна." },
+        { id: "lying_curl_uni", name: "Сгибания ног лёжа по одной ноге", eq: "Сгибание лёжа (1 нога)", mode: "total", cue: "Запасной вариант без наклонов: таз прижат к скамье, 2–3 с возврат." }
+      ]
+    },
+    seated_curl_uni: {
+      id: "seated_curl_uni", group: "Бицепс бедра", uni: true, sideRest: 60,
+      variants: [
+        { id: "curl_seated_uni", name: "Сгибания ног сидя по одной ноге", eq: "Сгибание сидя (1 нога)", mode: "total", cue: "Таз прижат валиком, 2–3 с возврат + пауза 1 с при полном выпрямлении колена. Старт ~50–60 кг." },
+        { id: "curl_lying_uni", name: "Сгибания ног лёжа по одной ноге", eq: "Сгибание лёжа (1 нога)", mode: "total", cue: "Таз не отрывается от подушки, контролируемый возврат 2–3 с." }
+      ]
+    },
+    leg_extension: {
+      id: "leg_extension", group: "Квадрицепс", uni: true, sideRest: 60,
+      variants: [
+        { id: "ext_uni", name: "Разгибания ног по одной ноге", eq: "Разгибание ног", mode: "total", cue: "Спинка макс. назад, валик вниз к стопе. 3 с вниз + мёртвая пауза 2 с внизу! Если >8 — гантель 5–10 кг на стек." }
+      ]
+    },
+    calf_press_uni: {
+      id: "calf_press_uni", group: "Икры", uni: true, sideRest: 45,
+      variants: [
+        { id: "press_calf_uni", name: "Икры с прямой ногой в платформе (1 нога)", eq: "Платформа 45° (1 нога)", mode: "total", cue: "В обычном жиме ногами: носок на самый нижний край железной платформы, колено почти прямое (мягкое). Пауза 2 с в максимальном растяжении внизу!" },
+        { id: "press_calf_bi", name: "Икры с прямыми ногами в платформе", eq: "Платформа 45° (2 ноги)", mode: "total", uni: false, sideRest: 0, cue: "Колени почти прямые, пауза 2 с в самом низу без пружины." }
+      ]
+    }
+  };
+
+  const PROGRAM = [
+    {
+      title: "День 01", subtitle: "Наклонный жим · Широчайшие · Пендулум · Икры",
+      slots: [
+        { exId: "incline_press", sets: 1, min: 4, max: 8 },
+        { exId: "lat_pulldown", sets: 1, min: 6, max: 8 },
+        { exId: "pec_deck_uni", sets: 1, min: 6, max: 8 },
+        { exId: "row_upper", sets: 1, min: 6, max: 8 },
+        { exId: "lateral_raise", sets: 1, min: 6, max: 8, defaultEq: "Кроссовер в углу" },
+        { exId: "tricep_dip", sets: 1, min: 6, max: 8 },
+        { exId: "tricep_pushdown", sets: 1, min: 6, max: 8 },
+        { exId: "bicep_seated", sets: 1, min: 6, max: 8 },
+        { exId: "pendulum_squat", sets: 1, min: 4, max: 8 },
+        { exId: "glute_leg_press", sets: 1, min: 6, max: 8 },
+        { exId: "seated_curl_uni", sets: 2, min: 6, max: 8 },
+        { exId: "leg_extension", sets: 1, min: 6, max: 8 },
+        { exId: "calf_press_uni", sets: 1, min: 6, max: 10 }
+      ]
+    },
+    {
+      title: "День 02", subtitle: "Однорукая тяга · Передняя дельта · Болгарские",
+      slots: [
+        { exId: "lat_pulldown_uni", sets: 1, min: 6, max: 8 },
+        { exId: "pec_deck_uni", sets: 1, min: 6, max: 8 },
+        { exId: "shoulder_press", sets: 1, min: 6, max: 8 },
+        { exId: "row_lats", sets: 1, min: 6, max: 8 },
+        { exId: "lateral_raise", sets: 1, min: 6, max: 8, defaultEq: "Другой кроссовер" },
+        { exId: "rear_delt", sets: 1, min: 8, max: 10 },
+        { exId: "tricep_pushdown", sets: 1, min: 6, max: 8 },
+        { exId: "bicep_hammer", sets: 1, min: 6, max: 8 },
+        { exId: "bulgarian_glute", sets: 1, min: 6, max: 8 },
+        { exId: "hip_ext_45", sets: 1, min: 6, max: 8 },
+        { exId: "leg_extension", sets: 1, min: 6, max: 8 },
+        { exId: "seated_curl_uni", sets: 1, min: 6, max: 8 }
+      ]
+    },
+    {
+      title: "День 03", subtitle: "Наклонный жим ×2 · Задняя дельта · Пендулум · Икры",
+      slots: [
+        { exId: "incline_press", sets: 2, min: 4, max: 8 },
+        { exId: "lat_pulldown", sets: 1, min: 6, max: 8 },
+        { exId: "lateral_raise", sets: 1, min: 6, max: 8, defaultEq: "Кроссовер" },
+        { exId: "row_upper", sets: 1, min: 6, max: 8 },
+        { exId: "rear_delt", sets: 1, min: 8, max: 10 },
+        { exId: "tricep_dip", sets: 1, min: 6, max: 8 },
+        { exId: "tricep_pushdown", sets: 1, min: 6, max: 8 },
+        { exId: "bicep_cable", sets: 1, min: 6, max: 8 },
+        { exId: "pendulum_squat", sets: 1, min: 4, max: 8 },
+        { exId: "glute_leg_press", sets: 1, min: 6, max: 8 },
+        { exId: "seated_curl_uni", sets: 1, min: 6, max: 8 },
+        { exId: "leg_extension", sets: 1, min: 6, max: 8 },
+        { exId: "calf_press_uni", sets: 1, min: 6, max: 10 }
+      ]
+    }
+  ];
+
+  const WARMUP_STEPS = [
+    { id: "w1", title: "Разведение резины / лёгкая обратная бабочка", desc: "10–12 повторов без напряжения — включает лопатки и заднюю дельту." },
+    { id: "w2", title: "Наружные вращения плеча в кроссовере", desc: "8 на каждую руку, минимальный вес, локоть прижат к боку. Готовит ротаторы к тяжёлому хаммеру." },
+    { id: "w3", title: "Маятниковые махи ногой у стойки", desc: "8–10 вперёд-назад и 8–10 в сторону на каждую ногу — смазывает ТБС без ползания по полу." },
+    { id: "w4", title: "Плавные приседания с собственным весом", desc: "8–10 раз в комфортную глубину (можно придерживаться за стойку) — готовит колени и голеностоп." },
+    { id: "w5", title: "Жёсткое напряжение кора стоя (Bracing 360°)", desc: "15–20 сек: вдох в живот и бока, поджать рёбра к тазу — настройка защиты поясничного диска." }
+  ];
+
+  /* ==================== HELPERS ==================== */
+  const STORAGE_KEY = "swiss-ledger-fb-v3";
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const dateOK = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T12:00:00"));
+  const fmtDate = (d) => (d && d.length === 10 ? `${d.slice(8)}.${d.slice(5, 7)}` : d || "—");
+  const fmtDateFull = (d) => (d && d.length === 10 ? `${d.slice(8)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : d || "—");
+  const num = (v) => (v !== "" && v !== null && v !== undefined && /^\d+(?:[.,]\d+)?$/.test(String(v).trim()) ? Number(String(v).trim().replace(",", ".")) : NaN);
+  const validRow = (r) => Number.isFinite(num(r.w)) && num(r.w) >= 0 && num(r.w) <= 2000 && /^\d+$/.test(String(r.r).trim()) && +r.r >= 1 && +r.r <= 500 && (r.rir === "" || /^[0-5]$/.test(String(r.rir)));
+  const normKey = (eq, mode) => String(eq || "").trim().toLocaleLowerCase("ru") + "|" + (mode || "total");
+  const itemKey = (it) => `${it.exId}|${it.variant}|${normKey(it.eq, it.mode)}`;
+
+  function getEx(exId) { return CATALOG[exId] || null; }
+  function getVariant(exId, variantId) {
+    const ex = getEx(exId);
+    if (!ex) return { id: variantId || "legacy", name: exId, eq: "", mode: "total", cue: "" };
+    return ex.variants.find((v) => v.id === variantId) || ex.variants[0];
+  }
+  function isUni(exId, variantId) {
+    const ex = getEx(exId);
+    const v = getVariant(exId, variantId);
+    return v.uni !== undefined ? !!v.uni : !!ex?.uni;
+  }
+  function sideRestFor(exId, variantId) {
+    const ex = getEx(exId);
+    const v = getVariant(exId, variantId);
+    return v.sideRest !== undefined ? v.sideRest : (ex?.sideRest || 0);
+  }
+  function makeRows(sets, uni) {
+    const sides = uni ? ["Л", "П"] : [""];
+    const out = [];
+    for (let n = 1; n <= sets; n++) {
+      for (const side of sides) out.push({ n, side, w: "", r: "", rir: "", done: false });
+    }
+    return out;
+  }
+  function sortedHistory(s) {
+    return [...(s.history || [])].sort((a, b) => b.date.localeCompare(a.date) || (b.finishedAt || 0) - (a.finishedAt || 0));
+  }
+  function emptyState() {
+    return {
+      schema: 3, savedAt: 0, theme: "light",
+      drafts: {}, history: [], preferences: {}, machines: [],
+      settings: { autoRest: true, seconds: 120, wakeLock: true },
+      timer: { end: 0, left: 0, total: 120 },
+      warmup: {}
+    };
+  }
+
+  /* ==================== LEGACY V1/V2 MIGRATION (for importing old backups) ==================== */
+  const LEGACY_MAP = [
+    [
+      { exId: "lateral_raise", v: "cable_hip" }, { exId: "incline_press", v: "hammer" }, { exId: "lat_pulldown", v: "wide" },
+      { exId: "legacy_pec_deck", name: "Бабочка (2 руками)", legacy: true }, { exId: "row_upper", v: "hammer_wide" },
+      { exId: "legacy_tricep_oh", name: "Трицепс из-за головы (канат)", legacy: true }, { exId: "tricep_pushdown", v: "cable_uni" },
+      { exId: "legacy_bicep", name: "Бицепс (Скотт / стоя)", legacy: true }, { exId: "legacy_shrugs", name: "Шраги", legacy: true },
+      { exId: "pendulum_squat", v: "pendulum" }, { exId: "legacy_curl_2", name: "Сгибания ног сидя (2 ноги)", legacy: true },
+      { exId: "leg_extension", v: "ext_uni" }, { exId: "legacy_adductor", name: "Аддуктор", legacy: true },
+      { exId: "legacy_abductor", name: "Абдуктор", legacy: true }, { exId: "legacy_bridge", name: "Ягодичный мост", legacy: true },
+      { exId: "legacy_calves", name: "Икры сидя", legacy: true }
+    ],
+    [
+      { exId: "lat_pulldown", v: "wide" }, { exId: "legacy_pec_deck", name: "Бабочка (2 руками)", legacy: true },
+      { exId: "shoulder_press", v: "hammer" }, { exId: "row_lats", v: "hammer_narrow" },
+      { exId: "lateral_raise", v: "cable_hip" }, { exId: "rear_delt", v: "rev_pec" },
+      { exId: "legacy_tricep_oh", name: "Трицепс из-за головы (канат)", legacy: true }, { exId: "tricep_pushdown", v: "cable_uni" },
+      { exId: "legacy_bicep", name: "Бицепс (Скотт / стоя)", legacy: true }, { exId: "leg_extension", v: "ext_uni" },
+      { exId: "legacy_rdl", name: "Румынская тяга", legacy: true }, { exId: "legacy_curl_2", name: "Сгибания ног сидя (2 ноги)", legacy: true },
+      { exId: "legacy_adductor", name: "Аддуктор", legacy: true }, { exId: "legacy_abductor", name: "Абдуктор", legacy: true },
+      { exId: "legacy_hyper", name: "Гиперэкстензия", legacy: true }
+    ],
+    [
+      { exId: "incline_press", v: "hammer" }, { exId: "lat_pulldown", v: "wide" },
+      { exId: "lateral_raise", v: "cable_hip" }, { exId: "row_upper", v: "hammer_wide" },
+      { exId: "rear_delt", v: "rev_pec" }, { exId: "legacy_tricep_oh", name: "Трицепс из-за головы (канат)", legacy: true },
+      { exId: "tricep_pushdown", v: "cable_uni" }, { exId: "legacy_bicep", name: "Бицепс (Скотт / стоя)", legacy: true },
+      { exId: "pendulum_squat", v: "pendulum" }, { exId: "legacy_curl_2", name: "Сгибания ног сидя (2 ноги)", legacy: true },
+      { exId: "leg_extension", v: "ext_uni" }, { exId: "legacy_adductor", name: "Аддуктор", legacy: true },
+      { exId: "legacy_abductor", name: "Абдуктор", legacy: true }, { exId: "legacy_calves", name: "Икры сидя", legacy: true },
+      { exId: "legacy_bridge", name: "Ягодичный мост", legacy: true }
+    ]
+  ];
+
+  function migrateLegacyBackup(raw) {
+    const out = emptyState();
+    out.savedAt = raw.savedAt || Date.now();
+    if (raw.settings) out.settings = { autoRest: !!raw.settings.autoRest, seconds: raw.settings.seconds || 120, wakeLock: true };
+    const hist = Array.isArray(raw.history) ? raw.history : [];
+    out.history = hist.map((h) => {
+      const mapDay = LEGACY_MAP[h.day] || [];
+      const items = [];
+      (h.items || []).forEach((it, idx) => {
+        const m = mapDay[idx];
+        if (!m) return;
+        const doneRows = (it.rows || []).filter((r) => r.done && validRow(r));
+        if (!doneRows.length) return;
+        items.push({
+          exId: m.exId,
+          ...(m.legacy ? { legacy: true, name: m.name } : {}),
+          variant: m.legacy ? "legacy" : m.v,
+          eq: it.eq || "Тренажёр",
+          mode: it.mode === "plates" ? "plates" : "total",
+          rows: doneRows.map((r) => ({ n: r.n, side: r.side || "", w: String(r.w), r: String(r.r), rir: String(r.rir || ""), done: true }))
+        });
+      });
+      return { id: h.id || ("m-" + Math.random().toString(36).slice(2, 10)), day: h.day, date: h.date, createdAt: h.createdAt || 0, finishedAt: h.finishedAt || 0, items };
+    }).filter((h) => h.items.length > 0);
+    return out;
+  }
+
+  function cleanState(raw) {
+    if (!raw || typeof raw !== "object") throw Error("Файл повреждён.");
+    if (raw.schema === 1 || raw.schema === 2) return migrateLegacyBackup(raw);
+    if (raw.schema !== 3) throw Error("Неподдерживаемая версия файла.");
+    const out = emptyState();
+    out.savedAt = Number.isFinite(raw.savedAt) ? raw.savedAt : Date.now();
+    out.theme = raw.theme === "dark" ? "dark" : "light";
+    out.preferences = raw.preferences && typeof raw.preferences === "object" ? clone(raw.preferences) : {};
+    out.machines = Array.isArray(raw.machines) ? clone(raw.machines) : [];
+    out.warmup = raw.warmup && typeof raw.warmup === "object" ? clone(raw.warmup) : {};
+    if (raw.settings) {
+      out.settings = {
+        autoRest: raw.settings.autoRest !== false,
+        seconds: Math.max(15, Math.min(600, Number(raw.settings.seconds) || 120)),
+        wakeLock: raw.settings.wakeLock !== false
+      };
+    }
+    if (raw.timer && Number.isFinite(raw.timer.end)) {
+      out.timer = { end: raw.timer.end, left: Math.max(0, raw.timer.left || 0), total: Math.max(15, raw.timer.total || out.settings.seconds) };
+    }
+    const cleanItem = (it) => ({
+      exId: String(it.exId || ""),
+      ...(it.legacy ? { legacy: true, name: String(it.name || it.exId) } : {}),
+      variant: String(it.variant || "original"),
+      eq: String(it.eq || "Тренажёр").slice(0, 120),
+      mode: it.mode === "plates" ? "plates" : "total",
+      rows: (Array.isArray(it.rows) && it.rows.length ? it.rows : [{ n: 1, side: "", w: "", r: "", rir: "", done: false }]).map((r) => ({
+        n: Math.max(1, Math.min(30, parseInt(r.n, 10) || 1)),
+        side: ["", "Л", "П"].includes(r.side) ? r.side : "",
+        w: String(r.w ?? "").slice(0, 16),
+        r: String(r.r ?? "").slice(0, 16),
+        rir: ["", "0", "1", "2", "3", "4", "5"].includes(String(r.rir ?? "")) ? String(r.rir ?? "") : "",
+        done: !!r.done && validRow(r)
+      })),
+      ...(Array.isArray(it.alternatives) ? { alternatives: it.alternatives.map((a) => ({ ...a, alternatives: undefined })) } : {})
+    });
+    const cleanSession = (h) => ({
+      id: String(h.id || ("s-" + Date.now().toString(36))),
+      day: [0, 1, 2].includes(Number(h.day)) ? Number(h.day) : 0,
+      date: dateOK(h.date) ? h.date : todayStr(),
+      createdAt: Number(h.createdAt) || 0,
+      finishedAt: Number(h.finishedAt) || 0,
+      items: Array.isArray(h.items) ? h.items.map(cleanItem) : []
+    });
+    out.history = Array.isArray(raw.history) ? raw.history.map(cleanSession) : [];
+    out.drafts = {};
+    if (raw.drafts && typeof raw.drafts === "object") {
+      for (const k of ["0", "1", "2"]) {
+        if (raw.drafts[k]) out.drafts[k] = cleanSession(raw.drafts[k]);
+      }
+    }
+    return out;
+  }
+
+  /* ==================== APP STATE ==================== */
+  let S = emptyState();
+  let storageWarning = "";
+  let tab = "train"; // train | warmup | history | plan
+  let day = 0;
+  let exIndex = [0, 0, 0];
+  let showDayListMobile = false;
+  let pendingDate = todayStr();
+  let editSession = null;
+  let machineCtx = null;
+  let audioCtx = null;
+  let wakeLockObj = null;
+  let customCalcWeight = "";
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) S = cleanState(JSON.parse(saved));
+  } catch {
+    storageWarning = "Не удалось прочитать локальные данные. Сохрани копию перед очисткой.";
+  }
+  try {
+    const seedEl = $("seed-snapshot");
+    if (seedEl && seedEl.textContent.trim()) {
+      const seed = cleanState(JSON.parse(seedEl.textContent));
+      if (seed.savedAt > S.savedAt) {
+        S = seed;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch {}
+      }
+    }
+  } catch {}
+
+  // Smart initial day selection: resume active draft, else next day in 3-day cycle!
+  if (Object.keys(S.drafts).length) {
+    day = Number(Object.keys(S.drafts)[0]);
+  } else if (S.history.length) {
+    const last = sortedHistory(S)[0];
+    day = (last.day + 1) % 3;
+  }
+  exIndex = [0, 1, 2].map((d) => {
+    const dr = S.drafts[d];
+    if (!dr) return 0;
+    const idx = dr.items.findIndex((it) => it.rows.some((r) => !r.done));
+    return idx >= 0 ? idx : 0;
+  });
+
+  /* ==================== THEME & PERSISTENCE ==================== */
+  function applyTheme() {
+    document.documentElement.dataset.theme = S.theme;
+    const meta = $("meta-theme");
+    if (meta) meta.setAttribute("content", S.theme === "dark" ? "#131312" : "#FAF9F5");
+  }
+  applyTheme();
+
+  function save() {
+    S.savedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+      return true;
+    } catch {
+      storageWarning = "Браузер не сохранил данные. Сделай копию JSON в разделе «Данные».";
+      return false;
+    }
+  }
+  if (navigator.storage?.persist) { navigator.storage.persist().catch(() => {}); }
+
+  /* ==================== HISTORY & PROGRESSION ENGINE ==================== */
+  function prefForSlot(d, slot) {
+    const dayKey = `${d}:${slot.exId}`;
+    const p = S.preferences[dayKey] || S.preferences[slot.exId];
+    const ex = getEx(slot.exId);
+    const v = getVariant(slot.exId, p?.variant || ex.variants[0].id);
+    return {
+      variant: v.id,
+      eq: p?.eq || slot.defaultEq || v.eq,
+      mode: p?.mode || v.mode
+    };
+  }
+
+  function findLastRecord(exId, variant, eq, mode, untilDate = "9999-12-31") {
+    const target = `${exId}|${variant}|${normKey(eq, mode)}`;
+    const hist = sortedHistory(S);
+    // 1. Exact match (exercise + variant + machine)
+    for (const h of hist) {
+      if (h.date > untilDate) continue;
+      for (const it of h.items) {
+        if (itemKey(it) === target && it.rows.some((r) => r.done)) {
+          return { date: h.date, day: h.day, exact: true, eq: it.eq, mode: it.mode, rows: it.rows.filter((r) => r.done) };
+        }
+      }
+    }
+    // 2. Fallback: same exercise + same variant on any machine (helpful when switching machines or days!)
+    for (const h of hist) {
+      if (h.date > untilDate) continue;
+      for (const it of h.items) {
+        if (it.exId === exId && it.variant === variant && it.rows.some((r) => r.done)) {
+          return { date: h.date, day: h.day, exact: false, eq: it.eq, mode: it.mode, rows: it.rows.filter((r) => r.done) };
+        }
+      }
+    }
+    return null;
+  }
+
+  function historyForExercise(exId, variant, eq, mode, limit = 6) {
+    const target = `${exId}|${variant}|${normKey(eq, mode)}`;
+    const out = [];
+    for (const h of sortedHistory(S)) {
+      const exact = h.items.find((it) => itemKey(it) === target && it.rows.some((r) => r.done));
+      const any = exact || h.items.find((it) => it.exId === exId && it.variant === variant && it.rows.some((r) => r.done));
+      if (any) out.push({ date: h.date, day: h.day, eq: any.eq, mode: any.mode, exact: !!exact, rows: any.rows.filter((r) => r.done) });
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  function refRowFor(ref, n, side) {
+    if (!ref) return null;
+    return ref.rows.find((r) => r.n === n && r.side === side)
+      || ref.rows.find((r) => r.side === side)
+      || ref.rows.find((r) => r.n === n)
+      || ref.rows[0] || null;
+  }
+
+  function calcDelta(val, prevVal, unit) {
+    const a = num(val), b = num(prevVal);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || a === b) return null;
+    const diff = Number((a - b).toFixed(2));
+    return {
+      dir: diff > 0 ? "up" : "down",
+      text: (diff > 0 ? "+" : "−") + Math.abs(diff).toLocaleString("ru") + (unit === "w" ? " кг" : "")
+    };
+  }
+
+  function formatRowsSummary(rows, mode) {
+    const valid = rows.filter((r) => r.w !== "" || r.r !== "");
+    if (!valid.length) return "—";
+    const bySet = new Map();
+    for (const r of valid) {
+      if (!bySet.has(r.n)) bySet.set(r.n, []);
+      bySet.get(r.n).push(r);
+    }
+    const suffix = mode === "plates" ? " (+гриф)" : "";
+    return [...bySet.entries()].map(([n, list]) => {
+      if (list.length === 1 && !list[0].side) {
+        return `${list[0].w || "—"} кг${suffix} × ${list[0].r || "—"}`;
+      }
+      return list.map((x) => `${x.side} ${x.w || "—"}×${x.r || "—"}`).join(" · ");
+    }).join(" / ");
+  }
+
+  function createDraft(d, date) {
+    const prog = PROGRAM[d];
+    return {
+      id: "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+      day: d,
+      date: dateOK(date) ? date : todayStr(),
+      createdAt: Date.now(),
+      finishedAt: 0,
+      items: prog.slots.map((slot) => {
+        const pref = prefForSlot(d, slot);
+        const uni = isUni(slot.exId, pref.variant);
+        const ref = findLastRecord(slot.exId, pref.variant, pref.eq, pref.mode, date);
+        const rows = makeRows(slot.sets, uni).map((r) => ({
+          ...r,
+          w: ref ? (refRowFor(ref, r.n, r.side)?.w || "") : ""
+        }));
+        return { exId: slot.exId, variant: pref.variant, eq: pref.eq, mode: pref.mode, rows };
+      })
+    };
+  }
+
+  function sessionCounts(sess) {
+    if (!sess) return { done: 0, total: 0, exDone: 0, exTotal: 0 };
+    let done = 0, total = 0, exDone = 0;
+    for (const it of sess.items) {
+      const d = it.rows.filter((r) => r.done && validRow(r)).length;
+      done += d;
+      total += it.rows.length;
+      if (d > 0 && d === it.rows.length) exDone++;
+    }
+    return { done, total, exDone, exTotal: sess.items.length };
+  }
+
+  function switchItemSpec(sess, idx, target) {
+    const old = sess.items[idx];
+    const next = { exId: old.exId, variant: target.variant || old.variant, eq: target.eq || old.eq, mode: target.mode || old.mode };
+    if (itemKey(old) === itemKey(next)) return;
+    const bank = [old, ...(old.alternatives || [])].map((b) => { const { alternatives, ...rest } = b; return clone(rest); });
+    let chosen = bank.find((b) => itemKey(b) === itemKey(next));
+    if (!chosen) {
+      const slot = PROGRAM[sess.day].slots[idx] || { sets: 1 };
+      const uni = isUni(next.exId, next.variant);
+      const ref = findLastRecord(next.exId, next.variant, next.eq, next.mode, sess.date);
+      chosen = {
+        ...next,
+        rows: makeRows(slot.sets, uni).map((r) => ({ ...r, w: ref ? (refRowFor(ref, r.n, r.side)?.w || "") : "" }))
+      };
+    }
+    sess.items[idx] = { ...chosen, alternatives: bank.filter((b) => itemKey(b) !== itemKey(next)) };
+    S.preferences[`${sess.day}:${next.exId}`] = { variant: next.variant, eq: next.eq, mode: next.mode };
+    S.preferences[next.exId] = { variant: next.variant, eq: next.eq, mode: next.mode };
+  }
+
+  function machineOptionsFor(exId, variant, currentItem) {
+    const v = getVariant(exId, variant);
+    const list = [{ eq: v.eq, mode: v.mode }];
+    if (currentItem && currentItem.variant === variant) list.push({ eq: currentItem.eq, mode: currentItem.mode });
+    for (const m of S.machines) {
+      if (m.exId === exId && m.variant === variant) list.push({ eq: m.eq, mode: m.mode });
+    }
+    for (const h of sortedHistory(S)) {
+      for (const it of h.items) {
+        if (it.exId === exId && it.variant === variant) list.push({ eq: it.eq, mode: it.mode });
+      }
+    }
+    const seen = new Set();
+    return list.filter((x) => {
+      const k = normKey(x.eq, x.mode);
+      if (!x.eq || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }
+
+  /* ==================== TIMER, AUDIO & WAKE LOCK ==================== */
+  function primeAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      }
+    } catch {}
+  }
+  function playChime() {
+    try {
+      if (audioCtx && audioCtx.state === "running") {
+        const now = audioCtx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "sine";
+          o.frequency.value = freq;
+          g.gain.setValueAtTime(0.06, now + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.14 + 0.25);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.26);
+        });
+      }
+      navigator.vibrate?.([100, 70, 100]);
+    } catch {}
+  }
+  async function syncWakeLock(active) {
+    if (!("wakeLock" in navigator) || !S.settings.wakeLock) return;
+    try {
+      if (active && !wakeLockObj && document.visibilityState === "visible") {
+        wakeLockObj = await navigator.wakeLock.request("screen");
+        wakeLockObj.addEventListener("release", () => { wakeLockObj = null; });
+      } else if (!active && wakeLockObj) {
+        await wakeLockObj.release();
+        wakeLockObj = null;
+      }
+    } catch {}
+  }
+  function startTimer(sec) {
+    primeAudio();
+    const s = Math.max(10, Math.min(600, Math.round(sec)));
+    S.timer = { end: Date.now() + s * 1000, left: s * 1000, total: s };
+    save();
+    syncWakeLock(true);
+    tickTimer();
+  }
+  function nudgeTimer(deltaSec) {
+    primeAudio();
+    const leftMs = S.timer.end ? Math.max(0, S.timer.end - Date.now()) : S.timer.left;
+    const nextSec = Math.max(5, Math.min(600, Math.ceil(leftMs / 1000) + deltaSec));
+    if (S.timer.end) {
+      S.timer = { end: Date.now() + nextSec * 1000, left: nextSec * 1000, total: Math.max(S.timer.total || nextSec, nextSec) };
+    } else {
+      S.timer = { end: 0, left: nextSec * 1000, total: Math.max(S.timer.total || nextSec, nextSec) };
+    }
+    save();
+    tickTimer();
+  }
+  function toggleTimer() {
+    primeAudio();
+    if (S.timer.end) {
+      S.timer.left = Math.max(0, S.timer.end - Date.now());
+      S.timer.end = 0;
+      save();
+      syncWakeLock(false);
+    } else {
+      const sec = S.timer.left > 0 ? Math.ceil(S.timer.left / 1000) : S.settings.seconds;
+      startTimer(sec);
+    }
+    tickTimer();
+  }
+  function stopTimer() {
+    S.timer = { end: 0, left: 0, total: S.settings.seconds };
+    save();
+    syncWakeLock(false);
+    tickTimer();
+  }
+  function tickTimer() {
+    const running = S.timer.end > 0;
+    const leftMs = running ? Math.max(0, S.timer.end - Date.now()) : S.timer.left;
+    if (running && leftMs === 0) {
+      S.timer = { end: 0, left: 0, total: S.settings.seconds };
+      save();
+      syncWakeLock(false);
+      playChime();
+      toast("Отдых закончен");
+    }
+    const sec = Math.ceil(leftMs / 1000);
+    const displaySec = sec > 0 ? sec : S.settings.seconds;
+    const clock = $("timer-clock");
+    if (clock) {
+      clock.textContent = `${String(Math.floor(displaySec / 60)).padStart(2, "0")}:${String(displaySec % 60).padStart(2, "0")}`;
+      clock.classList.toggle("running", running);
+    }
+    const fill = $("timer-fill");
+    if (fill) {
+      const pct = running || leftMs > 0 ? Math.max(0, Math.min(100, (leftMs / ((S.timer.total || S.settings.seconds) * 1000)) * 100)) : 0;
+      fill.style.width = pct + "%";
+    }
+    const btn = $("timer-toggle-btn");
+    if (btn) btn.textContent = running ? "Пауза" : (leftMs > 0 ? "Дальше" : "Старт");
+  }
+
+  /* ==================== SPARKLINE SVG ==================== */
+  function sparklineSVG(values, w = 72, h = 24) {
+    if (values.length < 2) return "";
+    const min = Math.min(...values), max = Math.max(...values);
+    const span = max - min || 1;
+    const pts = values.map((v, i) => {
+      const x = 3 + (i / (values.length - 1)) * (w - 6);
+      const y = h - 4 - ((v - min) / span) * (h - 8);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const last = pts[pts.length - 1].split(",");
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+      <polyline fill="none" stroke="var(--ink-2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="var(--ok)"/>
+    </svg>`;
+  }
+
+  /* ==================== TOAST & MODAL ==================== */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+  function openModal(title, bodyHTML) {
+    const dlg = $("modal");
+    dlg.innerHTML = `<div class="dlg-head"><h2>${esc(title)}</h2><button class="dlg-close" data-a="close-modal" aria-label="Закрыть">×</button></div>${bodyHTML}`;
+    if (!dlg.open) dlg.showModal();
+  }
+  function closeModal() {
+    const dlg = $("modal");
+    if (dlg.open) dlg.close();
+    editSession = null;
+    machineCtx = null;
+  }
+
+  /* ==================== RENDERERS ==================== */
+  function renderRows(it, ref, scope, i) {
+    const ex = getEx(it.exId);
+    const wLabel = it.mode === "plates" ? "Блины" : "Кг";
+    return `
+      <div class="sets-wrap">
+        <div class="set-head"><span>${it.rows.some((r) => r.side) ? "Ст" : "#"}</span><span>${wLabel}</span><span>Повт.</span><span>RIR</span><span></span></div>
+        ${it.rows.map((r, j) => {
+          const prev = scope === "work" ? refRowFor(ref, r.n, r.side) : null;
+          const dw = scope === "work" ? calcDelta(r.w, prev?.w, "w") : null;
+          const dr = scope === "work" ? calcDelta(r.r, prev?.r, "r") : null;
+          return `
+            <div class="set-row ${r.done ? "done" : ""}" data-row="${i}-${j}" data-scope="${scope}">
+              <span class="set-idx tnum">${r.side ? `${r.n}${r.side}` : r.n}</span>
+              <div class="cell-wrap">
+                <input class="num-in tnum" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—" value="${esc(r.w)}" data-f="w" data-i="${i}" data-j="${j}" data-scope="${scope}" aria-label="Вес">
+                ${scope === "work" ? `<span class="delta-tag tnum ${dw ? dw.dir : ""}" data-dw="${i}-${j}">${dw ? esc(dw.text) : ""}</span>` : ""}
+              </div>
+              <div class="cell-wrap">
+                <input class="num-in tnum" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="—" value="${esc(r.r)}" data-f="r" data-i="${i}" data-j="${j}" data-scope="${scope}" aria-label="Повторы">
+                ${scope === "work" ? `<span class="delta-tag tnum ${dr ? dr.dir : ""}" data-dr="${i}-${j}">${dr ? esc(dr.text) : ""}</span>` : ""}
+              </div>
+              <select class="rir-sel tnum" data-f="rir" data-i="${i}" data-j="${j}" data-scope="${scope}" aria-label="RIR">
+                ${["", "0", "1", "2", "3", "4", "5"].map((v) => `<option value="${v}" ${r.rir === v ? "selected" : ""}>${v === "" ? "—" : v}</option>`).join("")}
+              </select>
+              <button class="check-btn ${r.done ? "done" : ""}" data-a="check" data-i="${i}" data-j="${j}" data-scope="${scope}" aria-pressed="${r.done}" aria-label="Выполнено">${r.done ? "✓" : ""}</button>
+            </div>`;
+        }).join("")}
+        <div class="set-tools">
+          <div class="set-tools-left">
+            <button class="text-btn" data-a="add-set" data-i="${i}" data-scope="${scope}">+ Подход</button>
+            ${it.rows.some((r) => r.side) ? `<button class="text-btn" data-a="mirror" data-i="${i}" data-scope="${scope}">Л → П</button>` : ""}
+            ${Math.max(...it.rows.map((r) => r.n)) > (scope === "work" ? PROGRAM[day].slots[i].sets : 1) ? `<button class="text-btn" data-a="rem-set" data-i="${i}" data-scope="${scope}">− Убрать</button>` : ""}
+          </div>
+          ${scope === "work" && ref ? `<button class="text-btn strong" data-a="copy-prev">Повторить</button>` : ""}
+        </div>
+      </div>`;
+  }
+
+  function renderDayListHTML(sess) {
+    const prog = PROGRAM[day];
+    return `<div class="day-list">
+      ${prog.slots.map((slot, idx) => {
+        const it = sess?.items[idx];
+        const pref = it || prefForSlot(day, slot);
+        const v = getVariant(slot.exId, pref.variant);
+        const uni = isUni(slot.exId, pref.variant);
+        const doneRows = it ? it.rows.filter((r) => r.done).length : 0;
+        const totalRows = it ? it.rows.length : (uni ? slot.sets * 2 : slot.sets);
+        const complete = !!it && doneRows === totalRows;
+        const ref = !complete ? findLastRecord(slot.exId, pref.variant, pref.eq, pref.mode, sess?.date || pendingDate) : null;
+        const rightText = complete ? formatRowsSummary(it.rows.filter((r) => r.done), it.mode) : (ref ? formatRowsSummary(ref.rows, ref.mode) : `${slot.sets}×${slot.min}–${slot.max}`);
+        return `
+          <button class="day-item ${idx === exIndex[day] ? "active" : ""} ${complete ? "complete" : ""}" data-a="pick-ex" data-i="${idx}">
+            <span class="di-num tnum">${complete ? "✓" : String(idx + 1).padStart(2, "0")}</span>
+            <div style="min-width:0">
+              <div class="di-name">${esc(v.name)}</div>
+              <div class="di-sub">${esc(getEx(slot.exId).group)} · ${slot.sets}×${slot.min}–${slot.max}${uni ? " / ст." : ""}</div>
+            </div>
+            <span class="di-right tnum">${esc(rightText)}</span>
+          </button>`;
+      }).join("")}
+    </div>`;
+  }
+
+  function renderTrain() {
+    const prog = PROGRAM[day];
+    const sess = S.drafts[day];
+    const counts = sessionCounts(sess);
+    const totalPlannedSets = prog.slots.reduce((a, sl) => a + sl.sets, 0);
+    const idx = Math.max(0, Math.min(prog.slots.length - 1, exIndex[day]));
+    exIndex[day] = idx;
+    const slot = prog.slots[idx];
+    const it = sess?.items[idx];
+    const pref = it || prefForSlot(day, slot);
+    const ex = getEx(slot.exId);
+    const v = getVariant(slot.exId, pref.variant);
+    const uni = isUni(slot.exId, pref.variant);
+    const ref = findLastRecord(slot.exId, pref.variant, pref.eq, pref.mode, sess?.date || pendingDate);
+    const hist = historyForExercise(slot.exId, pref.variant, pref.eq, pref.mode, 5);
+    const sparkVals = [...hist].reverse().map((h) => Math.max(...h.rows.map((r) => num(r.w) || 0))).filter((x) => x > 0);
+
+    return `
+      <div class="day-strip" role="tablist" aria-label="Дни программы">
+        ${PROGRAM.map((p, d) => `
+          <button class="day-tab ${day === d ? "active" : ""}" data-a="day" data-d="${d}" role="tab" aria-selected="${day === d}">
+            <span>${p.title}</span>${S.drafts[d] ? '<span class="live-dot" title="Идёт тренировка"></span>' : ""}
+          </button>`).join("")}
+      </div>
+
+      <div class="session-head">
+        <div>
+          <div class="eyebrow">Фуллбади · ULxInfinity</div>
+          <h1 class="page-title">${prog.title}</h1>
+          <div class="session-meta tnum">
+            ${sess ? `Выполнено ${counts.done} из ${counts.total} строк · ${counts.exDone}/${counts.exTotal} упр.` : `${prog.slots.length} упражнений · ${totalPlannedSets} рабочих подходов`}
+          </div>
+        </div>
+        <div class="session-controls">
+          <input type="date" class="date-in tnum" id="session-date" value="${sess ? sess.date : pendingDate}" aria-label="Дата тренировки">
+          ${sess
+            ? `<button class="text-btn strong mobile-list-btn" data-a="toggle-list">${showDayListMobile ? "К подходу" : "Список дня"}</button>`
+            : `<button class="btn-ink" data-a="start">Начать</button>`}
+        </div>
+      </div>
+
+      <div class="progress-hairline"><div id="prog-fill" style="width:${counts.total ? (100 * counts.done / counts.total) : 0}%"></div></div>
+
+      <div class="work-grid">
+        <aside class="desktop-rail" aria-label="Упражнения дня">${renderDayListHTML(sess)}</aside>
+
+        <section>
+          ${showDayListMobile ? renderDayListHTML(sess) : `
+            <div class="ex-kicker">
+              <span class="eyebrow">${esc(ex.group)}</span>
+              <span class="eyebrow tnum">${String(idx + 1).padStart(2, "0")} / ${String(prog.slots.length).padStart(2, "0")}</span>
+            </div>
+            <h2 class="ex-title">${esc(v.name)}</h2>
+            <div class="ex-spec">
+              <strong class="tnum">${slot.sets} × ${slot.min}–${slot.max}${uni ? " на сторону" : ""}</strong>
+              <span>·</span>
+              <span>0–1 RIR</span>
+              ${sideRestFor(slot.exId, pref.variant) ? `<span>·</span><span>отдых ${sideRestFor(slot.exId, pref.variant)} с м/у ст.</span>` : ""}
+            </div>
+            ${v.cue ? `<p class="ex-cue ${ex.caution ? "caution" : ""}">${esc(v.cue)}</p>` : ""}
+
+            <div class="prev-strip">
+              <div>
+                <div class="eyebrow">${ref ? `Прошлый раз · ${fmtDate(ref.date)}${ref.exact ? "" : " · " + esc(ref.eq)}` : "Первый замер по новому движению"}</div>
+                <div class="prev-val tnum">${ref ? esc(formatRowsSummary(ref.rows, ref.mode)) : "Подбери чистый рабочий вес в 6–8 повт."}</div>
+              </div>
+              ${sparkVals.length >= 2 ? sparklineSVG(sparkVals) : ""}
+            </div>
+
+            <div class="eq-strip">
+              <span class="eq-name">Тренажёр: <strong>${esc(pref.eq)}</strong>${pref.mode === "plates" ? " · блины" : ""}</span>
+              <button class="text-btn strong" data-a="open-eq" data-i="${idx}" data-scope="work">⇄ Вариант / зал</button>
+            </div>
+
+            ${sess ? renderRows(it, ref, "work", idx) : `
+              <div class="start-block">
+                <p>Нажми «Начать тренировку» — рабочие веса подставятся автоматически из последнего результата.</p>
+                <button class="btn-ink" data-a="start">Начать ${prog.title.toLowerCase()}</button>
+              </div>`}
+
+            ${hist.length ? `
+              <details class="ex-hist">
+                <summary><span>История упражнения (${hist.length})</span><span class="quiet-txt">▾</span></summary>
+                ${hist.map((h) => `
+                  <div class="hist-row">
+                    <span class="tnum muted">${fmtDateFull(h.date)}</span>
+                    <span class="tnum" style="text-align:right"><strong>${esc(formatRowsSummary(h.rows, h.mode))}</strong>${h.exact ? "" : ` <span class="quiet-txt">(${esc(h.eq)})</span>`}</span>
+                  </div>`).join("")}
+              </details>` : ""}
+
+            <div class="ex-nav">
+              <button class="btn-line prev-btn" data-a="prev" ${idx === 0 ? "disabled" : ""}>← Назад</button>
+              <span class="quiet-txt tnum" style="font-size:13px">${idx + 1} / ${prog.slots.length}</span>
+              ${idx < prog.slots.length - 1
+                ? `<button class="btn-ink next-btn" data-a="next">Дальше →</button>`
+                : (sess ? `<button class="btn-ok next-btn" data-a="finish">Завершить</button>` : `<button class="btn-line next-btn" disabled>Конец</button>`)}
+            </div>
+
+            ${sess ? `
+              <div class="finish-bar">
+                <button class="btn-ok" data-a="finish">Завершить тренировку</button>
+                <button class="text-btn danger" data-a="discard">Удалить черновик</button>
+              </div>` : ""}
+          `}
+        </section>
+      </div>`;
+  }
+
+  function renderWarmup() {
+    const doneCount = WARMUP_STEPS.filter((w) => S.warmup[w.id]).length;
+    // Pull default heavy working weight from Day's first compound exercise
+    const slot0 = PROGRAM[day].slots[0];
+    const pref0 = prefForSlot(day, slot0);
+    const ref0 = findLastRecord(slot0.exId, pref0.variant, pref0.eq, pref0.mode);
+    const autoW = ref0 ? num(ref0.rows[0]?.w) : 100;
+    const calcW = customCalcWeight !== "" ? num(customCalcWeight) : (Number.isFinite(autoW) && autoW > 0 ? autoW : 100);
+    const round25 = (x) => Math.max(2.5, Math.round(x / 2.5) * 2.5);
+    const feeders = Number.isFinite(calcW) && calcW > 0 ? [
+      { pct: "50%", w: round25(calcW * 0.5), reps: "6–8 повт. · бодро, почувствовать траекторию" },
+      { pct: "75%", w: round25(calcW * 0.75), reps: "3–4 повт. · в рабочем темпе, без утомления" },
+      ...(calcW >= 90 ? [{ pct: "90%", w: round25(calcW * 0.9), reps: "1–2 повт. · настройка ЦНС, отдых 90 с → рабочий" }] : [])
+    ] : [];
+
+    return `
+      <div class="session-head">
+        <div>
+          <div class="eyebrow">Перед любой тренировкой · 4–5 мин</div>
+          <h1 class="page-title">Разминка</h1>
+          <div class="session-meta">Без ползаний по полу и статических растяжек</div>
+        </div>
+        ${doneCount ? `<button class="text-btn" data-a="reset-wu">Сбросить</button>` : ""}
+      </div>
+
+      <div class="section-rule">
+        <h2>1. Общая стоя (2 мин)</h2>
+        <span class="tnum muted" style="font-size:12px">${doneCount} / ${WARMUP_STEPS.length}</span>
+      </div>
+      <div>
+        ${WARMUP_STEPS.map((w) => {
+          const done = !!S.warmup[w.id];
+          return `
+            <button class="wu-item ${done ? "done" : ""}" data-a="toggle-wu" data-id="${w.id}">
+              <span class="wu-box">${done ? "✓" : ""}</span>
+              <div>
+                <div class="wu-title">${esc(w.title)}</div>
+                <div class="wu-desc">${esc(w.desc)}</div>
+              </div>
+            </button>`;
+        }).join("")}
+      </div>
+
+      <div class="section-rule" style="margin-top:16px">
+        <h2>2. Подводки на тренажёре (2–3 мин)</h2>
+      </div>
+      <div class="calc-bar">
+        <span class="muted" style="font-size:14px">Рабочий вес (кг):</span>
+        <input id="calc-weight" class="calc-in tnum" inputmode="decimal" value="${esc(customCalcWeight !== "" ? customCalcWeight : String(calcW || ""))}">
+        <span class="quiet-txt" style="font-size:12px">Сейчас подставлен 1-й жим/тяга ${PROGRAM[day].title.toLowerCase()}</span>
+      </div>
+      <div>
+        ${feeders.map((f) => `
+          <div class="feeder-row">
+            <span class="eyebrow tnum">${f.pct}</span>
+            <span class="muted" style="font-size:13px">${f.reps}</span>
+            <strong class="tnum">${f.w} кг</strong>
+          </div>`).join("")}
+      </div>
+      <p class="plan-note">
+        <strong>На изоляции</strong> (бабочка, руки, разгибания/сгибания) делай 1 пристрелочный на ~60% × 4–5 повт.
+        <strong>Перед бицепсом</strong> (пока болят крепления) — 1 мягкий подход 50% × 8–10.
+      </p>`;
+  }
+
+  function renderHistory() {
+    const list = sortedHistory(S);
+    const keyLifts = [
+      { exId: "incline_press", variant: "hammer", label: "Жим хаммер наклон" },
+      { exId: "lat_pulldown", variant: "wide", label: "Вертикальная тяга" },
+      { exId: "row_upper", variant: "hammer_wide", label: "Гориз. тяга (верх)" },
+      { exId: "pendulum_squat", variant: "pendulum", label: "Присед в пендулуме" },
+      { exId: "rear_delt", variant: "rev_pec", label: "Обратная бабочка" },
+      { exId: "tricep_pushdown", variant: "cable_uni", label: "Трицепс (1 рука)" }
+    ];
+    const progressCards = keyLifts.map((k) => {
+      const pts = [];
+      for (const h of [...list].reverse()) {
+        const it = h.items.find((x) => x.exId === k.exId && x.variant === k.variant && x.rows.some((r) => r.done));
+        if (it) {
+          const bestW = Math.max(...it.rows.filter((r) => r.done).map((r) => num(r.w) || 0));
+          const bestR = it.rows.find((r) => r.done && (num(r.w) || 0) === bestW)?.r || "";
+          if (bestW > 0) pts.push({ w: bestW, r: bestR, date: h.date });
+        }
+      }
+      if (!pts.length) return "";
+      const first = pts[0], last = pts[pts.length - 1];
+      const diff = Number((last.w - first.w).toFixed(1));
+      return `
+        <div class="prog-cell">
+          <div>
+            <div class="prog-name">${esc(k.label)}</div>
+            <div class="prog-nums tnum">${first.w} → <strong>${last.w} кг × ${last.r}</strong> ${diff > 0 ? `<span class="ok-txt">+${diff}</span>` : ""}</div>
+          </div>
+          ${sparklineSVG(pts.map((p) => p.w), 64, 22)}
+        </div>`;
+    }).join("");
+
+    return `
+      <div class="session-head">
+        <div>
+          <div class="eyebrow">Архив тренировок</div>
+          <h1 class="page-title">История</h1>
+        </div>
+        <span class="muted tnum" style="font-size:14px">${list.length} тренировок</span>
+      </div>
+
+      ${progressCards ? `<div class="section-rule"><h2>Ключевой прогресс</h2></div><div class="prog-grid">${progressCards}</div>` : ""}
+
+      <div class="section-rule"><h2>Журнал сессий</h2></div>
+      ${list.length ? list.map((h) => {
+        const c = sessionCounts(h);
+        return `
+          <button class="hist-entry" data-a="open-hist" data-id="${esc(h.id)}">
+            <span class="hist-date tnum">${fmtDateFull(h.date)}</span>
+            <div>
+              <div class="hist-title">${PROGRAM[h.day]?.title || "День " + (h.day + 1)}</div>
+              <div class="hist-sub tnum">${h.items.length} упр. · ${c.done} подх.</div>
+            </div>
+            <span class="hist-arrow">→</span>
+          </button>`;
+      }).join("") : `<p class="plan-note">Завершённые тренировки появятся здесь.</p>`}`;
+  }
+
+  function renderPlan() {
+    const prog = PROGRAM[day];
+    return `
+      <div class="day-strip">
+        ${PROGRAM.map((p, d) => `<button class="day-tab ${day === d ? "active" : ""}" data-a="day" data-d="${d}">${p.title}</button>`).join("")}
+      </div>
+      <div class="session-head">
+        <div>
+          <div class="eyebrow">Программа · 3 дня циклично</div>
+          <h1 class="page-title">${prog.title}</h1>
+          <div class="session-meta">${esc(prog.subtitle)}</div>
+        </div>
+      </div>
+
+      <div class="plan-note">
+        <strong>Принципы ULxInfinity:</strong> 1–2 рабочих подхода в <strong>0–1 RIR</strong>, опускание под контролем <strong>2–3 с</strong> + пауза <strong>0.5–1 с</strong> в растяжении (без отскока). Дошёл до верхней границы диапазона чисто на обеих сторонах → повышаешь вес.
+      </div>
+
+      <div>
+        ${prog.slots.map((sl, i) => {
+          const pref = prefForSlot(day, sl);
+          const v = getVariant(sl.exId, pref.variant);
+          const uni = isUni(sl.exId, pref.variant);
+          const ref = findLastRecord(sl.exId, pref.variant, pref.eq, pref.mode);
+          return `
+            <div class="plan-row">
+              <span class="di-num tnum">${String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>${esc(v.name)}</h3>
+                <div class="plan-meta tnum">
+                  <strong>${sl.sets} × ${sl.min}–${sl.max}${uni ? " / ст." : ""}</strong> · ${esc(getEx(sl.exId).group)} · ${esc(pref.eq)}
+                  ${ref ? ` · <span class="ok-txt">${esc(formatRowsSummary(ref.rows, ref.mode))}</span>` : ""}
+                </div>
+                ${v.cue ? `<div class="plan-tip">${esc(v.cue)}</div>` : ""}
+              </div>
+            </div>`;
+        }).join("")}
+      </div>`;
+  }
+
+  function renderTimerDock() {
+    if (tab !== "train" && !S.timer.end && !S.timer.left) return "";
+    const running = S.timer.end > 0;
+    const leftMs = running ? Math.max(0, S.timer.end - Date.now()) : S.timer.left;
+    const displaySec = leftMs > 0 ? Math.ceil(leftMs / 1000) : S.settings.seconds;
+    const pct = running || leftMs > 0 ? Math.max(0, Math.min(100, (leftMs / ((S.timer.total || S.settings.seconds) * 1000)) * 100)) : 0;
+    return `
+      <div class="timer-dock" aria-label="Таймер отдыха">
+        <div class="timer-dock-inner">
+          <div class="timer-line"><div id="timer-fill" style="width:${pct}%"></div></div>
+          <div class="timer-main">
+            <div class="timer-left">
+              <span id="timer-clock" class="timer-clock tnum ${running ? "running" : ""}">${String(Math.floor(displaySec / 60)).padStart(2, "0")}:${String(displaySec % 60).padStart(2, "0")}</span>
+              <div class="timer-presets">
+                ${[60, 90, 120, 180].map((sec) => `<button class="chip tnum ${S.settings.seconds === sec ? "active" : ""}" data-a="set-rest" data-sec="${sec}">${sec < 120 ? sec + "с" : (sec / 60) + "м"}</button>`).join("")}
+              </div>
+            </div>
+            <div class="timer-btns">
+              <button class="chip tnum" data-a="nudge" data-sec="-15">−15</button>
+              <button class="chip tnum" data-a="nudge" data-sec="15">+15</button>
+              <button id="timer-toggle-btn" class="timer-toggle" data-a="toggle-timer">${running ? "Пауза" : (leftMs > 0 ? "Дальше" : "Старт")}</button>
+              ${(running || leftMs > 0) ? `<button class="text-btn" style="padding:0 6px;min-height:34px" data-a="stop-timer" aria-label="Сброс">×</button>` : ""}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    const navItems = [
+      ["train", "Тренировка", '<path d="M4 12h16M7 7v10M17 7v10M2 9v6M22 9v6"/>'],
+      ["warmup", "Разминка", '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
+      ["history", "История", '<path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/>'],
+      ["plan", "План", '<path d="M5 6h14M5 12h14M5 18h10"/>']
+    ];
+    $("app").innerHTML = `
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button class="brand" data-a="tab" data-tab="train">
+            <span class="brand-name">Журнал</span>
+            <span class="brand-sub">ULxInfinity</span>
+          </button>
+          <div class="top-actions">
+            <nav class="desktop-nav" aria-label="Разделы">
+              ${navItems.map(([id, label]) => `<button class="${tab === id ? "active" : ""}" data-a="tab" data-tab="${id}">${label}</button>`).join("")}
+            </nav>
+            <button class="text-btn strong" data-a="open-data">Данные</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="warning-bar" role="alert" ${storageWarning ? "" : "hidden"}>${esc(storageWarning)}</div>
+        ${tab === "train" ? renderTrain() : tab === "warmup" ? renderWarmup() : tab === "history" ? renderHistory() : renderPlan()}
+      </main>
+
+      ${renderTimerDock()}
+
+      <nav class="bottom-nav" aria-label="Нижняя навигация">
+        ${navItems.map(([id, label, icon]) => `
+          <button class="bnav-btn ${tab === id ? "active" : ""}" data-a="tab" data-tab="${id}" aria-current="${tab === id ? "page" : "false"}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>
+            <span>${label}</span>
+          </button>`).join("")}
+      </nav>`;
+    tickTimer();
+  }
+
+  /* ==================== MODALS ==================== */
+  function openEquipmentModal(idx, scope) {
+    const sess = scope === "edit" ? editSession : S.drafts[day];
+    const d = scope === "edit" ? editSession.day : day;
+    const slot = PROGRAM[d].slots[idx];
+    const it = sess ? sess.items[idx] : { exId: slot.exId, ...prefForSlot(d, slot) };
+    const ex = getEx(it.exId);
+    if (!ex) return;
+    machineCtx = { idx, scope, d, exId: it.exId, variant: it.variant, eq: it.eq, mode: it.mode };
+    const machines = machineOptionsFor(it.exId, it.variant, it);
+
+    openModal("Вариант и тренажёр", `
+      ${ex.variants.length > 1 ? `
+        <div class="eyebrow">Вариант упражнения (удобно при смене зала)</div>
+        <div class="opt-list">
+          ${ex.variants.map((v) => `
+            <button class="opt-row ${v.id === it.variant ? "selected" : ""}" data-a="pick-variant" data-v="${esc(v.id)}">
+              <div><div class="opt-title">${esc(v.name)}</div><div class="opt-sub">${esc(v.eq)}</div></div>
+              <span>${v.id === it.variant ? "✓" : ""}</span>
+            </button>`).join("")}
+        </div>` : ""}
+
+      <div class="eyebrow" style="margin-top:14px">Тренажёр (у каждого своя история весов)</div>
+      <div class="opt-list">
+        ${machines.map((m) => {
+          const sel = normKey(m.eq, m.mode) === normKey(it.eq, it.mode);
+          return `
+            <button class="opt-row ${sel ? "selected" : ""}" data-a="pick-machine" data-eq="${esc(m.eq)}" data-mode="${m.mode}">
+              <div><div class="opt-title">${esc(m.eq)}</div><div class="opt-sub">${m.mode === "plates" ? "Только блины (без грифа)" : "Общий вес по записи"}</div></div>
+              <span>${sel ? "✓" : ""}</span>
+            </button>`;
+        }).join("")}
+      </div>
+
+      <div class="field-row">
+        <label for="new-eq-name">Добавить свой тренажёр (новый зал)</label>
+        <input id="new-eq-name" class="field-in" maxlength="100" placeholder="Например: Хаммер новый зал" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <label for="new-eq-mode">Учёт веса</label>
+        <select id="new-eq-mode" class="field-in">
+          <option value="total" ${it.mode === "total" ? "selected" : ""}>Общий вес по моей записи</option>
+          <option value="plates" ${it.mode === "plates" ? "selected" : ""}>Только блины (без массы грифа)</option>
+        </select>
+      </div>
+      <div class="dlg-footer">
+        <button class="btn-ink" data-a="add-machine">Добавить и выбрать</button>
+        <button class="btn-line" data-a="close-modal">Отмена</button>
+      </div>`);
+  }
+
+  function openHistoryModal(id) {
+    editSession = clone(S.history.find((h) => h.id === id));
+    if (!editSession) return;
+    renderHistoryEditModal();
+  }
+
+  function renderHistoryEditModal() {
+    if (!editSession) return;
+    openModal(`${PROGRAM[editSession.day]?.title || "Тренировка"} · ${fmtDateFull(editSession.date)}`, `
+      <div class="field-row">
+        <label for="edit-date">Дата</label>
+        <input id="edit-date" type="date" class="field-in tnum" value="${editSession.date}">
+      </div>
+      <div>
+        ${editSession.items.map((it, i) => {
+          const name = it.legacy ? it.name : getVariant(it.exId, it.variant).name;
+          return `
+            <details class="edit-ex">
+              <summary>${esc(name)}${it.legacy ? '<span class="legacy-pill">архив</span>' : ""} <span class="quiet-txt tnum" style="font-weight:400;font-size:12px">· ${esc(formatRowsSummary(it.rows.filter((r) => r.done), it.mode))}</span></summary>
+              <div class="muted" style="font-size:12px;margin-bottom:6px">Тренажёр: ${esc(it.eq)}</div>
+              ${renderRows(it, null, "edit", i)}
+            </details>`;
+        }).join("")}
+      </div>
+      <div class="dlg-footer">
+        <button class="btn-ink" data-a="save-edit">Сохранить</button>
+        <button class="btn-line" data-a="close-modal">Отмена</button>
+        <button class="text-btn danger" style="margin-left:auto" data-a="del-hist">Удалить</button>
+      </div>`);
+  }
+
+  function openDataModal() {
+    const standalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    openModal("Данные и iOS", `
+      <div style="margin-bottom:14px">
+        <span class="status-chip ${standalone ? "ok" : ""}">${standalone ? "✓ Открыто с экрана «Домой»" : "Открыто в браузере"}</span>
+      </div>
+
+      <div class="dlg-actions">
+        <button class="btn-ink" data-a="export-json">Скачать / отправить копию JSON</button>
+        <button class="btn-line" data-a="import-json">Восстановить из JSON (v1 / v2 / v3)</button>
+        <button class="btn-line" data-a="export-html">Скачать автономный HTML с историей</button>
+      </div>
+
+      <div class="opt-list">
+        <button class="opt-row" data-a="toggle-theme">
+          <div><div class="opt-title">Тема оформления</div><div class="opt-sub">${S.theme === "dark" ? "Ночная бумага (тёмная)" : "Швейцарская бумага (светлая)"}</div></div>
+          <span class="muted" style="font-size:13px">Переключить</span>
+        </button>
+        <button class="opt-row" data-a="toggle-autorest">
+          <div><div class="opt-title">Автозапуск таймера отдыха</div><div class="opt-sub">${S.settings.autoRest ? "Включён при отметке подхода" : "Выключен"}</div></div>
+          <span class="${S.settings.autoRest ? "ok-txt" : "muted"}" style="font-size:13px;font-weight:600">${S.settings.autoRest ? "Вкл" : "Выкл"}</span>
+        </button>
+      </div>
+
+      <div class="eyebrow" style="margin-top:16px">Как поставить на экран «Домой» на iPhone</div>
+      <ol class="ios-steps">
+        <li>Выложи папку <strong>gym-ledger</strong> на любой бесплатный HTTPS-хостинг (GitHub Pages, Netlify Drop или Cloudflare Pages).</li>
+        <li>Открой ссылку в <strong>Safari</strong> на iPhone (не в Telegram и не в Chrome).</li>
+        <li>Нажми <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) → <strong>«На экран Домой»</strong> → <strong>«Добавить»</strong>.</li>
+        <li>Запускай с иконки на рабочем столе: приложение работает <strong>полностью без интернета</strong> и без адресной строки Safari.</li>
+      </ol>
+      <p class="quiet-txt" style="font-size:12px">Важно: у Safari и иконки на экране «Домой» на iOS отдельные хранилища. Веди записи сразу из иконки; раз в пару недель делай копию JSON в «Файлы» или Telegram.</p>`);
+  }
+
+  /* ==================== EXPORT / IMPORT ==================== */
+  async function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare) {
+      const file = new File([blob], filename, { type: mime });
+      if (navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "Журнал · копия" }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  function exportStandaloneHTML() {
+    S.savedAt = Date.now();
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelector("#seed-snapshot").textContent = JSON.stringify(S).replace(/</g, "\\u003c");
+    doc.querySelector("#app").innerHTML = "";
+    doc.querySelector("#modal").innerHTML = "";
+    doc.querySelector("#modal").removeAttribute("open");
+    doc.querySelector("#toast").textContent = "";
+    doc.querySelector("#toast").className = "";
+    void downloadFile(`journal-backup-${todayStr()}.html`, "<!doctype html>\n" + doc.outerHTML, "text/html;charset=utf-8");
+  }
+
+  /* ==================== ACTIONS & EVENTS ==================== */
+  function syncRowDOM(i, j, scope) {
+    const sess = scope === "edit" ? editSession : S.drafts[day];
+    if (!sess) return;
+    const it = sess.items[i], r = it.rows[j];
+    const rowEl = document.querySelector(`[data-row="${i}-${j}"][data-scope="${scope}"]`);
+    if (rowEl) {
+      rowEl.classList.toggle("done", r.done);
+      const btn = rowEl.querySelector(".check-btn");
+      btn.classList.toggle("done", r.done);
+      btn.setAttribute("aria-pressed", String(r.done));
+      btn.textContent = r.done ? "✓" : "";
+      if (scope === "work") {
+        const ref = findLastRecord(it.exId, it.variant, it.eq, it.mode, sess.date);
+        const prev = refRowFor(ref, r.n, r.side);
+        const dw = calcDelta(r.w, prev?.w, "w"), dr = calcDelta(r.r, prev?.r, "r");
+        const dwEl = rowEl.querySelector(`[data-dw="${i}-${j}"]`);
+        const drEl = rowEl.querySelector(`[data-dr="${i}-${j}"]`);
+        if (dwEl) { dwEl.textContent = dw ? dw.text : ""; dwEl.className = `delta-tag tnum ${dw ? dw.dir : ""}`; }
+        if (drEl) { drEl.textContent = dr ? dr.text : ""; drEl.className = `delta-tag tnum ${dr ? dr.dir : ""}`; }
+      }
+    }
+    if (scope === "work") {
+      const c = sessionCounts(sess);
+      const fill = $("prog-fill");
+      if (fill) fill.style.width = (c.total ? 100 * c.done / c.total : 0) + "%";
+      const railItem = document.querySelector(`.desktop-rail .day-item[data-i="${i}"]`);
+      if (railItem) {
+        const doneCount = it.rows.filter((x) => x.done && validRow(x)).length;
+        const complete = doneCount > 0 && doneCount === it.rows.length;
+        railItem.classList.toggle("complete", complete);
+        const numEl = railItem.querySelector(".di-num");
+        if (numEl) numEl.textContent = complete ? "✓" : String(i + 1).padStart(2, "0");
+        const rEl = railItem.querySelector(".di-right");
+        if (rEl && complete) rEl.textContent = formatRowsSummary(it.rows.filter((x) => x.done), it.mode);
+      }
+    }
+  }
+
+  function handleAction(action, ds) {
+    const scope = ds.scope || "work";
+    const sess = scope === "edit" ? editSession : S.drafts[day];
+    const i = ds.i !== undefined ? Number(ds.i) : exIndex[day];
+    const j = Number(ds.j);
+
+    if (action === "tab") { tab = ds.tab; showDayListMobile = false; render(); }
+    if (action === "day") { day = Number(ds.d); showDayListMobile = false; pendingDate = todayStr(); render(); }
+    if (action === "toggle-list") { showDayListMobile = !showDayListMobile; render(); }
+    if (action === "pick-ex") { exIndex[day] = i; showDayListMobile = false; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (action === "prev") { exIndex[day] = Math.max(0, exIndex[day] - 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (action === "next") { exIndex[day] = Math.min(PROGRAM[day].slots.length - 1, exIndex[day] + 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    if (action === "start") {
+      if (!S.drafts[day]) S.drafts[day] = createDraft(day, pendingDate);
+      save(); render();
+    }
+
+    if (action === "check" && sess) {
+      const it = sess.items[i], r = it.rows[j];
+      if (!r.done && !validRow(r)) { toast("Укажи вес (кг) и целое число повторов."); return; }
+      r.done = !r.done;
+      if (scope === "work") {
+        save();
+        if (r.done && S.settings.autoRest) {
+          const sr = sideRestFor(it.exId, it.variant);
+          startTimer(r.side === "Л" && sr ? sr : S.settings.seconds);
+        }
+      }
+      syncRowDOM(i, j, scope);
+      if (scope === "work") {
+        // Refresh sidebar/counter subtly without stealing input focus
+        const meta = document.querySelector(".session-meta");
+        if (meta) {
+          const c = sessionCounts(sess);
+          meta.textContent = `Выполнено ${c.done} из ${c.total} строк · ${c.exDone}/${c.exTotal} упр.`;
+        }
+      }
+    }
+
+    if (action === "add-set" && sess) {
+      const it = sess.items[i];
+      const maxN = Math.max(...it.rows.map((r) => r.n));
+      if (maxN >= 15) return;
+      const sides = it.rows.some((r) => r.side) ? ["Л", "П"] : [""];
+      const lastW = it.rows[it.rows.length - 1]?.w || "";
+      for (const side of sides) it.rows.push({ n: maxN + 1, side, w: lastW, r: "", rir: "", done: false });
+      if (scope === "edit") renderHistoryEditModal(); else { save(); render(); }
+    }
+
+    if (action === "rem-set" && sess) {
+      const it = sess.items[i];
+      const maxN = Math.max(...it.rows.map((r) => r.n));
+      if (maxN <= 1) return;
+      it.rows = it.rows.filter((r) => r.n !== maxN);
+      if (scope === "edit") renderHistoryEditModal(); else { save(); render(); }
+    }
+
+    if (action === "mirror" && sess) {
+      const it = sess.items[i];
+      it.rows.filter((r) => r.side === "П").forEach((r) => {
+        const l = it.rows.find((x) => x.n === r.n && x.side === "Л");
+        if (l) Object.assign(r, { w: l.w, r: l.r, rir: l.rir, done: false });
+      });
+      if (scope === "edit") renderHistoryEditModal(); else { save(); render(); toast("Скопировано с Л на П"); }
+    }
+
+    if (action === "copy-prev" && sess) {
+      const it = sess.items[i];
+      const ref = findLastRecord(it.exId, it.variant, it.eq, it.mode, sess.date);
+      if (!ref) { toast("Нет прошлой записи."); return; }
+      it.rows.forEach((r) => {
+        const prev = refRowFor(ref, r.n, r.side);
+        if (prev) Object.assign(r, { w: prev.w, r: prev.r, rir: prev.rir || "", done: false });
+      });
+      save(); render(); toast("Прошлые значения подставлены");
+    }
+
+    if (action === "finish" && sess) {
+      const c = sessionCounts(sess);
+      if (!c.done) { toast("Отметь хотя бы один подход."); return; }
+      if (c.done < c.total && !confirm(`Отмечено ${c.done} из ${c.total} строк. Завершить тренировку?`)) return;
+      const finished = clone(sess);
+      finished.finishedAt = Date.now();
+      finished.items = finished.items.map((it) => ({ ...it, rows: it.rows.filter((r) => r.done) })).filter((it) => it.rows.length > 0);
+      S.history.push(finished);
+      delete S.drafts[day];
+      S.warmup = {};
+      stopTimer();
+      day = (day + 1) % 3;
+      exIndex[day] = 0;
+      save();
+      tab = "history";
+      render();
+      toast("Тренировка сохранена");
+    }
+
+    if (action === "discard" && S.drafts[day]) {
+      if (!confirm("Удалить текущий черновик дня?")) return;
+      delete S.drafts[day];
+      save(); render(); toast("Черновик удалён");
+    }
+
+    if (action === "open-eq") openEquipmentModal(i, scope);
+    if (action === "pick-variant" && machineCtx) {
+      const v = getVariant(machineCtx.exId, ds.v);
+      const target = { variant: v.id, eq: v.eq, mode: v.mode };
+      const targetSess = machineCtx.scope === "edit" ? editSession : S.drafts[machineCtx.d];
+      const wasEdit = machineCtx.scope === "edit";
+      if (targetSess) switchItemSpec(targetSess, machineCtx.idx, target);
+      else { S.preferences[`${machineCtx.d}:${machineCtx.exId}`] = target; S.preferences[machineCtx.exId] = target; }
+      closeModal();
+      if (wasEdit) renderHistoryEditModal(); else { save(); render(); }
+    }
+    if (action === "pick-machine" && machineCtx) {
+      const target = { variant: machineCtx.variant, eq: ds.eq, mode: ds.mode };
+      const targetSess = machineCtx.scope === "edit" ? editSession : S.drafts[machineCtx.d];
+      if (targetSess) switchItemSpec(targetSess, machineCtx.idx, target);
+      else { S.preferences[`${machineCtx.d}:${machineCtx.exId}`] = target; S.preferences[machineCtx.exId] = target; }
+      const wasEdit = machineCtx.scope === "edit";
+      closeModal();
+      if (wasEdit) renderHistoryEditModal(); else { save(); render(); }
+    }
+    if (action === "add-machine" && machineCtx) {
+      const name = ($("new-eq-name")?.value || "").trim();
+      const mode = $("new-eq-mode")?.value || "total";
+      if (!name) { toast("Введи название тренажёра."); return; }
+      const target = { variant: machineCtx.variant, eq: name, mode };
+      if (!S.machines.some((m) => m.exId === machineCtx.exId && m.variant === machineCtx.variant && normKey(m.eq, m.mode) === normKey(name, mode))) {
+        S.machines.push({ exId: machineCtx.exId, ...target });
+      }
+      const targetSess = machineCtx.scope === "edit" ? editSession : S.drafts[machineCtx.d];
+      if (targetSess) switchItemSpec(targetSess, machineCtx.idx, target);
+      else { S.preferences[`${machineCtx.d}:${machineCtx.exId}`] = target; S.preferences[machineCtx.exId] = target; }
+      const wasEdit = machineCtx.scope === "edit";
+      closeModal();
+      if (wasEdit) renderHistoryEditModal(); else { save(); render(); }
+      toast("Тренажёр добавлен");
+    }
+
+    if (action === "toggle-wu") { S.warmup[ds.id] = !S.warmup[ds.id]; save(); render(); }
+    if (action === "reset-wu") { S.warmup = {}; save(); render(); }
+    if (action === "set-rest") { S.settings.seconds = Number(ds.sec); startTimer(S.settings.seconds); render(); }
+    if (action === "nudge") nudgeTimer(Number(ds.sec));
+    if (action === "toggle-timer") toggleTimer();
+    if (action === "stop-timer") { stopTimer(); render(); }
+
+    if (action === "open-hist") openHistoryModal(ds.id);
+    if (action === "save-edit" && editSession) {
+      const dVal = $("edit-date")?.value;
+      if (!dateOK(dVal)) { toast("Некорректная дата."); return; }
+      editSession.date = dVal;
+      const pos = S.history.findIndex((h) => h.id === editSession.id);
+      if (pos >= 0) S.history[pos] = clone(editSession);
+      save(); closeModal(); render(); toast("Изменения сохранены");
+    }
+    if (action === "del-hist" && editSession) {
+      if (!confirm("Удалить тренировку из истории?")) return;
+      S.history = S.history.filter((h) => h.id !== editSession.id);
+      save(); closeModal(); render(); toast("Тренировка удалена");
+    }
+
+    if (action === "open-data") openDataModal();
+    if (action === "close-modal") closeModal();
+    if (action === "toggle-theme") { S.theme = S.theme === "dark" ? "light" : "dark"; applyTheme(); save(); openDataModal(); }
+    if (action === "toggle-autorest") { S.settings.autoRest = !S.settings.autoRest; save(); openDataModal(); }
+    if (action === "export-json") { S.savedAt = Date.now(); void downloadFile(`journal-backup-${todayStr()}.json`, JSON.stringify(S, null, 2), "application/json"); }
+    if (action === "import-json") { $("import-file").value = ""; $("import-file").click(); }
+    if (action === "export-html") exportStandaloneHTML();
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-a]");
+    if (btn && !btn.disabled) handleAction(btn.dataset.a, btn.dataset);
+  });
+
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.id === "calc-weight") { customCalcWeight = el.value.trim(); render(); const inp = $("calc-weight"); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } return; }
+    const f = el.dataset.f;
+    if (!["w", "r", "rir"].includes(f)) return;
+    const scope = el.dataset.scope;
+    const sess = scope === "edit" ? editSession : S.drafts[day];
+    if (!sess) return;
+    const i = Number(el.dataset.i), j = Number(el.dataset.j);
+    const r = sess.items[i].rows[j];
+    r[f] = el.value.trim().slice(0, f === "rir" ? 2 : 16);
+    if (r.done && !validRow(r)) r.done = false;
+    if (scope === "work") save();
+    syncRowDOM(i, j, scope);
+  });
+
+  document.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.id === "session-date" && dateOK(el.value)) {
+      pendingDate = el.value;
+      if (S.drafts[day]) { S.drafts[day].date = el.value; save(); }
+      render();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches("input[data-f]")) e.target.blur();
+  });
+
+  $("import-file").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = cleanState(JSON.parse(await file.text()));
+      if (!confirm(`Импортировать копию (${parsed.history.length} тренировок)? Текущие данные будут заменены.`)) return;
+      S = parsed;
+      applyTheme();
+      save();
+      closeModal();
+      tab = "train";
+      render();
+      toast(`Восстановлено: ${S.history.length} тренировок`);
+    } catch (err) {
+      toast(err.message || "Не удалось прочитать файл.");
+    }
+  });
+
+  $("modal").addEventListener("cancel", () => { editSession = null; machineCtx = null; });
+  document.addEventListener("visibilitychange", () => {
+    tickTimer();
+    if (document.visibilityState === "visible" && S.timer.end > Date.now()) syncWakeLock(true);
+  });
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  render();
+  setInterval(tickTimer, 500);
+})();
+</script>
+</body>
+</html>
